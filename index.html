@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>눈 쌓이는 창문</title>
+<meta name="description" content="해와 달이 뜨고 지는 동안 창에 눈이 쌓입니다. 문지르면 눈이 치워집니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0;background:#17181b;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#view{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#view:active{cursor:grabbing}
+#bits{pointer-events:none}
+p{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;color:#fff;font:17px/1.6 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;text-align:center;word-break:keep-all}
+p[hidden]{display:none}
+</style></head><body>
+<canvas id="view" role="img" aria-label="창밖으로 해와 달이 번갈아 뜨고 창에 눈이 쌓이는 풍경. 문지르면 눈이 치워진다"></canvas>
+<canvas id="bits" aria-hidden="true"></canvas>
+<p id="sorry" hidden>이 브라우저에서는 WebGL2를 쓸 수 없어 창문을 그리지 못했어요. 최신 브라우저에서 열어주세요.</p>
+
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 size,pitch,sun,moon;      // CSS 픽셀, y는 아래로
+uniform float dpr,time,frame,bar,sunUp,moonUp,night;
+uniform vec2 panes;
+uniform vec3 skyTop,skyMid,skyLow,keyCol;
+uniform sampler2D snowTex,landTex,lampTex;
+out vec4 o;
+
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+19.)*.15;}
+
+float relief(vec2 p){                  // 눈의 두께: 가장자리는 둥글고 속은 울퉁불퉁
+  vec2 h=texture(snowTex,p/size).rg;
+  return h.g*11.+h.r*2.5+fbm(p*.03)*5.*h.g+noise(p*.22)*.8*h.r;
+}
+vec3 sky(vec2 p){
+  float y=p.y/(size.y*.74);
+  vec3 c=y<.55?mix(skyTop,skyMid,smoothstep(0.,.55,y)):mix(skyMid,skyLow,smoothstep(.55,1.,y));
+  c=mix(c,skyLow,.10*fbm(p*vec2(.004,.012)+vec2(time*.01,0)));
+  if(night>.01){                       // 별
+    vec2 g=p/19.,i=floor(g);float h=hash(i);
+    vec2 q=vec2(hash(i+3.),hash(i+9.))*.7+.15;
+    float s=step(.86,h)*smoothstep(.085,.0,length(fract(g)-q));
+    c+=s*night*(.55+.45*sin(time*(1.+h*2.)+h*90.))*(1.-smoothstep(.5,.95,y));
+  }
+  float m=min(size.x,size.y),r=m*.052;
+  float d=length(p-sun);
+  c=mix(c,vec3(1.,.90,.68),sunUp*clamp(.62*exp(-max(d-r,0.)/(m*.055))+.30*exp(-d/(m*.26)),0.,1.));
+  c=mix(c,vec3(1.,.975,.88),smoothstep(r+.8,r-.8,d)*sunUp);
+  vec2 v=p-moon;d=length(v);
+  c+=vec3(.55,.68,1.)*moonUp*(.30*exp(-d/(m*.06))+.16*exp(-d/(m*.24)));
+  float disc=smoothstep(r+.8,r-.8,d);
+  float lit=smoothstep(r*.86-1.,r*.86+3.,length(v-vec2(r*.46,-r*.2)));   // 초승달
+  float crater=1.-.16*smoothstep(.5,.72,noise(v/r*3.3+4.));
+  c=mix(c,mix(c*.9+vec3(.03,.04,.07),vec3(.98,.96,.88)*crater,lit),disc*moonUp);
+  return c;
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;
+  // 가장 가까운 유리까지의 거리. 양수면 창틀, 음수면 유리
+  vec2 id=clamp(floor((p-frame+bar*.5)/pitch),vec2(0),panes-1.),gs=pitch-bar,c0=frame+id*pitch+gs*.5;
+  vec2 e=abs(p-c0)-gs*.5+3.;
+  float d=length(max(e,0.))+min(max(e.x,e.y),0.)-3.;
+  vec3 snowLit=mix(mix(skyMid,vec3(dot(skyMid,vec3(.3,.59,.11))),.35),vec3(1),.34)*(1.-.30*night)*.95+keyCol*.13;
+  vec3 col;
+  if(d<1.){
+    col=sky(p);
+    vec4 L=texture(landTex,p/size),W=texture(lampTex,p/size);
+    vec3 haze=mix(skyLow,skyMid,.35);
+    col=mix(col,mix(haze,skyTop*.75,.42)+.05*fbm(p*.03),L.r);
+    float near=smoothstep(.62,.95,L.g);
+    vec3 ground=mix(mix(haze,snowLit,.62),snowLit,near)*(.86+.16*fbm(p*vec2(.008,.03)));
+    ground*=1.-.22*smoothstep(size.y*.74,size.y,p.y);
+    col=mix(col,ground,smoothstep(.0,.45,L.g));
+    col=mix(col,mix(skyTop*.34+vec3(.02,.05,.06),haze,.12),L.b);
+    col=mix(col,snowLit*.96,W.b);
+    float on=smoothstep(.15,.8,night);
+    col=mix(col,mix(skyTop*.5,vec3(1.,.80,.42),on),W.r);
+    col+=vec3(1.,.55,.18)*W.g*on*.75;
+    // 내리는 눈: 먼 층부터 가까운 층까지
+    for(int i=0;i<6;i++){
+      float k=float(i),s=mix(22.,120.,k/5.);
+      vec2 q=p/s;q.y-=time*mix(.95,.72,k/5.);q.x+=sin(time*.32+k*1.9+q.y*.35)*.35+k*3.7;
+      vec2 c=floor(q),f=fract(q)-.5;float h=hash(c+k*31.);
+      vec2 w=(vec2(hash(c+5.+k),hash(c+11.+k))-.5)*.62;
+      float R=mix(.055,.032,k/5.)*(.6+.8*h);
+      col=mix(col,snowLit*.6+.42,step(.38,h)*smoothstep(R,R*.35,length(f-w))*mix(.55,.85,k/5.));
+    }
+    // 유리에 쌓인 눈
+    vec2 h=texture(snowTex,p/size).rg;
+    float a=smoothstep(.16,.42,h.r+(noise(p*.35)-.5)*.16+(noise(p*.9)-.5)*.10);
+    if(a>.002){
+      vec2 x=vec2(1.6,0);
+      vec2 grad=vec2(relief(p+x.xy)-relief(p-x.xy),relief(p+x.yx)-relief(p-x.yx))/3.2;
+      vec3 n=normalize(vec3(-grad*1.5,1.));
+      vec2 src=sunUp>moonUp?sun:moon;float up=max(sunUp,moonUp);
+      vec2 to=src-p;
+      vec3 l=normalize(vec3(to/(length(to)+size.y*.25),.55));
+      float dif=dot(n,l),top=dot(n,normalize(vec3(0,-1,.7)));
+      vec3 shade=mix(skyTop,skyMid,.55)*.62+vec3(.05,.06,.09);
+      vec3 s=mix(shade,snowLit,clamp(.44+.46*top,0.,1.));
+      s+=keyCol*(max(dif,0.)-.55)*.34*up;
+      s+=keyCol*exp(-length(to)/(size.y*.30))*.20*up*(1.15-h.g);       // 눈 너머로 비치는 빛
+      s*=.95+.08*noise(p*.8);
+      float gl=step(.9965,hash(floor(p*1.0)));                          // 결정의 반짝임
+      s+=gl*(.5+.5*sin(time*1.4+hash(floor(p))*60.))*.35*(keyCol+.25);
+      s=mix(s,1.-exp(-s*2.1),.35*step(.0,s.r));
+      col=mix(col,s,a*mix(.84,1.,smoothstep(.2,.8,h.g)));
+    }
+    col*=1.-.30*exp(d/7.);             // 창틀이 유리에 드리운 그늘
+  }
+  if(d>-1.){
+    vec3 lamp=vec3(1.,.66,.36)*night*.36;
+    vec3 paint=vec3(.235,.375,.345)*(.95+.07*fbm(p*vec2(.02,.25)));
+    vec2 g=e.x>e.y?vec2(sign(p.x-c0.x),0):vec2(0,sign(p.y-c0.y));
+    float bev=smoothstep(7.,5.5,d),lift=.70+.42*bev*g.y+.14*bev*g.x;
+    lift*=1.-.35*smoothstep(1.2,0.,abs(d-6.5));
+    vec3 w=paint*(mix(skyMid,vec3(1),.25)*.62+lamp+.16)*(.42+lift);
+    col=mix(col,w,smoothstep(-.6,.6,d));
+  }
+  col+=(hash(gl_FragCoord.xy)-.5)/200.; // 하늘 띠 무늬 방지
+  o=vec4(col,1);
+}
+</script>
+<script>
+{
+// 조절용 값
+const DAY=70;            // 하루가 지나가는 시간(초)
+const FILL=130;          // 창이 눈으로 거의 덮이기까지의 시간(초)
+const BRUSH=.055;        // 닦이는 굵기 (화면 짧은 변 기준)
+const CELL=4;            // 눈 한 칸의 크기(px). 작을수록 곱고 무겁다
+const START=.03;         // 시작 시각. 0=해돋이 .25=한낮 .5=해넘이 .75=한밤
+const HEAP=.32;          // 시작할 때 쌓여 있는 눈. 0=없음 1=거의 덮임
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.35:1; // 움직임 줄이기 설정이면 천천히
+const start=parseFloat(new URLSearchParams(location.search).get('time')??START)||0; // 주소에 ?time=.75 로 시작 시각 지정
+const heap=Math.max(0,Math.min(3,parseFloat(new URLSearchParams(location.search).get('snow')??HEAP)||0)); // ?snow=1 로 처음 쌓인 양 지정
+const $=id=>document.getElementById(id),cv=$('view'),bits=$('bits'),b2=bits.getContext('2d');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
+
+// 하루의 하늘색: [시각, 위, 가운데, 지평선]
+const SKY=[[0,'3d5a8c','c58fa0','ffc28a'],[.07,'5f9fd0','a9cfe2','f7e3c4'],[.25,'4f97cf','93c5e4','dcebf0'],[.42,'5a8fc4','c0c8d4','ffd9a0'],
+  [.5,'3b4580','cf7890','ff9f62'],[.56,'1d2354','5a4684','c4647a'],[.64,'0a1233','16254f','2b3f6e'],[.88,'0a1233','16254f','2b3f6e'],[.95,'1c2a5c','5b5a90','b9809a'],[1,'3d5a8c','c58fa0','ffc28a']]
+  .map(([t,...c])=>[t,c.map(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255))]);
+const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),step=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+
+let W,H,dpr,F,B,nx,ny,px,py,gw,gh,snow,soft,tmp,pix; // F=창틀 B=창살 nx,ny=유리 칸 수 px,py=칸 간격 gw,gh=눈 격자
+let U={},tex={},lost=false;
+
+function setupGL(){
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(x));return x};
+  const P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0,1);}'));
+  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));
+  gl.linkProgram(P);gl.useProgram(P);
+  U=new Proxy({},{get:(o,k)=>o[k]??=gl.getUniformLocation(P,k)});
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  ['snowTex','landTex','lampTex'].forEach((n,i)=>{
+    tex[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[n]);
+    for(const [k,v] of[['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[v]);
+    gl.uniform1i(U[n],i);
+  });
+}
+
+// 창밖 풍경. 색은 시각에 따라 바뀌므로 여기서는 모양만 채널별로 그린다
+// land: R 먼 산, G 눈 덮인 언덕, B 나무와 집 / lamp: R 불 켜진 창, G 불빛 번짐, B 지붕과 나무에 앉은 눈
+function landscape(){
+  let seed=7;const r=(a,b)=>{seed=(seed*16807)%2147483647;return a+seed/2147483647*(b-a)};
+  const k=Math.min(dpr,1.5),mk=()=>{const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#000';g.fillRect(0,0,W,H);return g};
+  const g=mk(),l=mk(),u=clamp(Math.min(W,H*1.2)/800,.5,1.3);
+  const under=(c,f,op,col)=>{c.globalCompositeOperation=op;c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+4;x+=4)c.lineTo(x,f(x));c.lineTo(W,H);c.fill()};
+  const far=x=>{const q=x/u;return H*.665-u*(46*Math.abs(Math.sin(q*.0061+1))+26*Math.abs(Math.sin(q*.0137+2))+9*Math.abs(Math.sin(q*.041)))};
+  const mid=x=>H*.70-u*(22*Math.sin(x/u*.0052+.4)+9*Math.sin(x/u*.013));
+  const near=x=>H*.80-u*(20*Math.sin(x/u*.0044+3.6)+6*Math.sin(x/u*.017+1));
+  const fir=(x,y,h)=>{
+    for(const [c,col] of[[g,'#00f'],[l,'#00f']]){
+      c.globalCompositeOperation='lighten';c.fillStyle=col;
+      for(let i=0;i<4;i++){const t=y-h+h*.21*i,w=h*(.10+.065*i),b=t+h*.34;
+        c.beginPath();
+        if(c===g){c.moveTo(x,t);c.lineTo(x+w,b);c.quadraticCurveTo(x,b-h*.05,x-w,b)}
+        else{c.moveTo(x,t);c.lineTo(x-w,b);c.quadraticCurveTo(x-w*.35,b-h*.13,x+w*.12,t+h*.13)} // 왼쪽 가지에 앉은 눈
+        c.fill()}
+    }
+    g.fillRect(x-h*.025,y-h*.06,h*.05,h*.09);
+  };
+  const house=(x,y,s)=>{
+    const w=s*1.25,h=s*.62,rf=s*.6;
+    for(const c of[g,l]){c.globalCompositeOperation='multiply';c.fillStyle=c===g?'#ff0':'#000';c.fillRect(x-w*.62,y-h-rf,w*1.24,h+rf)}
+    g.globalCompositeOperation='lighten';g.fillStyle='#00f';g.fillRect(x-w/2,y-h,w,h+3);
+    g.beginPath();g.moveTo(x-w/2,y-h);g.lineTo(x,y-h-rf);g.lineTo(x+w/2,y-h);g.fill();g.fillRect(x+w*.2,y-h-rf*1.05,s*.13,rf*.7);
+    l.globalCompositeOperation='lighten';l.strokeStyle='#00f';l.lineWidth=s*.15;l.lineCap=l.lineJoin='round';
+    l.beginPath();l.moveTo(x-w*.56,y-h+s*.04);l.lineTo(x,y-h-rf);l.lineTo(x+w*.56,y-h+s*.04);l.stroke();
+    for(const d of[-.24,.24]){
+      const q=l.createRadialGradient(x+d*w,y-h*.55,0,x+d*w,y-h*.55,s*1.1);q.addColorStop(0,'#0a0');q.addColorStop(.3,'#040');q.addColorStop(1,'#000');
+      l.globalCompositeOperation='lighter';l.fillStyle=q;l.fillRect(x-s*2,y-s*2,s*4,s*4);
+      l.globalCompositeOperation='lighten';l.fillStyle='#f00';l.fillRect(x+d*w-s*.11,y-h*.76,s*.22,s*.27);
+    }
+  };
+  under(g,far,'lighten','#f00');under(g,mid,'lighten','#080');
+  for(let x=-10;x<W+20;x+=r(9,30)*u)if(Math.sin(x/u*.011+.8)+r(-.5,.5)>-.1)fir(x,mid(x)+r(2,16)*u,r(26,50)*u);
+  for(const [d,s] of[[-.28,30],[-.145,37],[-.06,28],[.13,34]]){const x=W*(.5+d*(W>H?.8:1.3));house(x,mid(x)+34*u,s*u)}
+  under(g,near,'multiply','#ff0');under(l,near,'multiply','#0f0');under(g,near,'lighten','#0f0');
+  for(let x=0;x<W;x+=r(50,190)*u)if(Math.abs(x/W-.5)>.3)fir(x,near(x)+r(6,26)*u,r(80,135)*u);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,g.canvas);
+  gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.canvas);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+}
+
+// 유리 한 칸의 격자 범위 [왼쪽, 위, 오른쪽, 아래] (끝 칸 포함)
+const pane=(i,j)=>{const x=F+i*px,y=F+j*py;return [Math.ceil(x/CELL),Math.ceil(y/CELL),Math.floor((x+px-B)/CELL),Math.floor((y+py-B)/CELL)]};
+let list=[];
+
+function resize(){
+  const w=innerWidth,h=innerHeight;if(!w||!h||(w===W&&h===H&&!lost))return;
+  const old=snow&&{snow,gw,gh};
+  W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(W*H)));
+  cv.width=W*dpr;cv.height=H*dpr;bits.width=W*dpr;bits.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);
+  const m=Math.min(W,H);F=clamp(m*.04,14,34);B=clamp(m*.022,9,18);
+  nx=W>H*1.1?3:2;ny=H>W*1.5?3:2;px=(W-2*F+B)/nx;py=(H-2*F+B)/ny;
+  gw=Math.ceil(W/CELL)+1;gh=Math.ceil(H/CELL)+1;
+  snow=new Float32Array(gw*gh);soft=new Float32Array(gw*gh);tmp=new Float32Array(gw*gh);pix=new Uint8Array(gw*gh*2);
+  list=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)list.push(pane(i,j));
+  if(old)for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)snow[y*gw+x]=old.snow[Math.min(old.gh-1,y*old.gh/gh|0)*old.gw+Math.min(old.gw-1,x*old.gw/gw|0)]; // 창 크기가 바뀌어도 쌓인 눈은 그대로
+  else{fall(FILL*heap);if(heap>.25)doodle()}
+  landscape();
+}
+
+const blob=(cx,cy,r,a)=>{for(let y=Math.max(0,cy-r|0);y<=Math.min(gh-1,cy+r);y++)for(let x=Math.max(0,cx-r|0);x<=Math.min(gw-1,cx+r);x++){
+  const d=((x-cx)**2+(y-cy)**2)/(r*r);if(d<1){const i=y*gw+x;snow[i]=Math.min(1,snow[i]+a*(1-d))}}};
+const surface=(x,p)=>{let y=p[1];while(y<=p[3]&&snow[y*gw+x]<.45)y++;return y}; // 그 줄에서 눈이 시작되는 높이
+
+// 한 송이를 쌓는다: 떨어진 자리에서 더 낮은 쪽으로 굴러가 멈춘다
+function settle(p,x,r,a){
+  let y=surface(x,p);
+  for(let n=0;n<14;n++){
+    const L=x-2>=p[0]?surface(x-2,p):-1,R=x+2<=p[2]?surface(x+2,p):-1,d=Math.max(L,R);
+    if(d<=y+2)break;
+    x+=R>L||R===L&&Math.random()<.5?2:-2;y=d;
+  }
+  blob(x,Math.min(y,p[3]),r,a);
+  return y;
+}
+let owed=0;
+function fall(sec){
+  owed+=sec*gw*gh/FILL/4.2;
+  for(;owed>1;owed--){
+    const p=list[Math.random()*list.length|0],w=p[2]-p[0],h=p[3]-p[1];
+    if(Math.random()<.86){ // 창살 위에 쌓이는 눈. 바람이 모는 구석이 조금 더 높다
+      let u=Math.random();if(Math.random()<.22)u=Math.random()<.5?u*u*.45:1-u*u*.45;
+      const x=Math.round(p[0]+u*w);
+      if(surface(x,p)>p[1]+h*.07)settle(p,x,rnd(1.8,3.6),.42);
+    }else{ // 유리에 달라붙는 눈. 아래쪽에 더 많다
+      const v=Math.random()**.6;blob(p[0]+Math.random()*w,p[1]+v*h,rnd(.9,2.3),rnd(.15,.5));
+    }
+  }
+}
+
+// 눈 치우기. a에서 b까지 굵기 r(px)로 밀어낸다
+function wipe(ax,ay,bx,by,r,quiet){
+  const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,R=r*1.35;let gone=0;
+  for(let y=Math.max(0,(Math.min(ay,by)-R)/CELL|0);y<=Math.min(gh-1,(Math.max(ay,by)+R)/CELL);y++)for(let x=Math.max(0,(Math.min(ax,bx)-R)/CELL|0);x<=Math.min(gw-1,(Math.max(ax,bx)+R)/CELL);x++){
+    const X=x*CELL,Y=y*CELL,t=L?clamp(((X-ax)*dx+(Y-ay)*dy)/L,0,1):0,d=Math.hypot(X-ax-dx*t,Y-ay-dy*t),i=y*gw+x;
+    if(d<R&&snow[i]>0){const keep=step(r*.8,R,d),v=snow[i]*keep;gone+=snow[i]-v;snow[i]=v}
+  }
+  if(quiet)return;
+  // 밀려난 눈은 덩어리로 떨어져 아래에 다시 쌓인다
+  let n=Math.min(26,gone*.16);n=(n|0)+(Math.random()<n%1);
+  const s=Math.sqrt(L)||1;
+  for(;n-->0&&chunks.length<500;){const t=Math.random(),q=rnd(-1,1);
+    chunks.push({x:ax+dx*t-dy/s*q*r,y:ay+dy*t+dx/s*q*r,vx:clamp(dx*2,-150,150)*rnd(.2,1)+rnd(-25,25),vy:clamp(dy*2,-160,120)*rnd(.2,1),r:rnd(1.2,4.6)*(Math.random()<.15?1.7:1),a:rnd(0,6)})}
+}
+// 처음 화면: 누가 손가락으로 그려 둔 얼굴. 문지를 수 있다는 신호이기도 하다
+function doodle(){
+  const p=list[(ny-1)*nx+(nx===3?1:0)].map(v=>v*CELL),h=p[3]-p[1],s=Math.min(h*.1,(p[2]-p[0])*.16),x=(p[0]+p[2])/2,y=p[3]-s*1.35,r=Math.max(5,s*.14);
+  wipe(x-s*.5,y-s*.62,x-s*.5,y-s*.25,r,1);wipe(x+s*.5,y-s*.62,x+s*.5,y-s*.25,r,1);
+  for(let i=0;i<12;i++){const f=k=>{const a=.35+k/12*2.44;return [x+Math.cos(a)*s,y+Math.sin(a)*s*.85]};wipe(...f(i),...f(i+1),r,1)}
+}
+
+const chunks=[];
+function drawChunks(dt,light){
+  b2.setTransform(dpr,0,0,dpr,0,0);b2.clearRect(0,0,W,H);
+  if(!chunks.length)return;
+  b2.fillStyle=light;
+  for(let i=chunks.length;i--;){
+    const c=chunks[i];c.vy+=620*dt;c.vx*=1-1.6*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=dt*3;
+    const ii=clamp(Math.floor((c.x-F)/px),0,nx-1),jj=clamp(Math.floor((c.y-F)/py),0,ny-1),p=list[jj*nx+ii],gx=clamp(Math.round(c.x/CELL),p[0],p[2]);
+    const cy=c.y/CELL;
+    if(c.vy>90&&(cy>=p[3]-1||snow[clamp(cy|0,0,gh-1)*gw+gx]>.6)){if(Math.random()<.6)settle(p,gx,c.r/CELL+1.1,.3);chunks[i]=chunks[chunks.length-1];chunks.pop();continue}
+    b2.beginPath();b2.ellipse(c.x,c.y,c.r,c.r*.74,c.a,0,6.3);b2.fill();
+  }
+  // 눈은 창밖에 있으므로 창틀 뒤로 지나간다
+  b2.clearRect(0,0,W,F);b2.clearRect(0,H-F,W,F);b2.clearRect(0,0,F,H);b2.clearRect(W-F,0,F,H);
+  for(let i=1;i<nx;i++)b2.clearRect(F+i*px-B,0,B,H);
+  for(let j=1;j<ny;j++)b2.clearRect(0,F+j*py-B,W,B);
+}
+
+// 눈 두께를 부드럽게 번지게 해서 도톰한 입체로 만든다
+function blur(src,dst,n,m,sn,sm,r){
+  const k=1/(2*r+1);
+  for(let j=0;j<m;j++){let s=0;const o=j*sm;for(let i=-r;i<=r;i++)s+=src[o+clamp(i,0,n-1)*sn];
+    for(let i=0;i<n;i++){dst[o+i*sn]=s*k;s+=src[o+Math.min(n-1,i+r+1)*sn]-src[o+Math.max(0,i-r)*sn]}}
+}
+function uploadSnow(){
+  blur(snow,tmp,gw,gh,1,gw,3);blur(tmp,soft,gh,gw,gw,1,3);blur(soft,tmp,gw,gh,1,gw,2);blur(tmp,soft,gh,gw,gw,1,2);
+  for(let i=0;i<snow.length;i++){pix[i*2]=snow[i]*255;pix[i*2+1]=soft[i]*255}
+  gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,gw,gh,0,gl.RG,gl.UNSIGNED_BYTE,pix);
+}
+
+let clock=start*DAY,wind=0;
+function draw(dt){
+  clock+=dt*calm;wind+=dt*calm;fall(dt*calm);
+  const t=((clock/DAY)%1+1)%1,a=t*Math.PI*2;
+  let i=0;while(SKY[i+1][0]<t)i++;
+  const k=(t-SKY[i][0])/(SKY[i+1][0]-SKY[i][0]),[top,mid,low]=[0,1,2].map(n=>mix3(SKY[i][1][n],SKY[i+1][1][n],k));
+  const arc=s=>[W/2-Math.cos(a)*s*W*.42,H*.70-Math.sin(a)*s*H*.54],e=Math.sin(a);
+  const sunUp=step(-.16,.02,e),moonUp=step(-.16,.02,-e);
+  const dark=step(.02,.5,-e),key=e>0?mix3([1,.62,.34],[1,.93,.80],step(0,.5,e)):mix3([.6,.42,.5],[.42,.52,.78],dark);
+  uploadSnow();
+  gl.uniform2f(U.size,W,H);gl.uniform2f(U.pitch,px,py);gl.uniform2f(U.panes,nx,ny);
+  gl.uniform2f(U.sun,...arc(1));gl.uniform2f(U.moon,...arc(-1));
+  for(const [n,v] of Object.entries({dpr,time:wind,frame:F,bar:B,sunUp,moonUp,night:dark}))gl.uniform1f(U[n],v);
+  for(const [n,v] of Object.entries({skyTop:top,skyMid:mid,skyLow:low,keyCol:key}))gl.uniform3f(U[n],...v);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const lit=mix3(mid,[1,1,1],.42).map((v,n)=>Math.min(255,(v*(1-.25*dark)+key[n]*.16)*255|0));
+  drawChunks(dt,`rgb(${lit})`);
+}
+
+if(!gl)$('sorry').hidden=false;
+else{
+  setupGL();resize();addEventListener('resize',resize);
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
+  cv.addEventListener('webglcontextrestored',()=>{setupGL();resize();lost=false});
+  // 마우스는 움직이기만 해도, 손가락은 드래그하면 치워진다. 누르고 밀면 더 넓게
+  const last=new Map(),rub=e=>{
+    const r=Math.max(20,Math.min(W,H)*BRUSH)*(e.pointerType==='mouse'&&!e.buttons?.6:1);
+    for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const [x,y]=last.get(e.pointerId)??[q.clientX,q.clientY];wipe(x,y,q.clientX,q.clientY,r);last.set(e.pointerId,[q.clientX,q.clientY])}
+  };
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);rub(e)});
+  cv.addEventListener('pointermove',rub);
+  for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse')last.delete(e.pointerId)});
+  let prev;
+  requestAnimationFrame(function loop(now){
+    const dt=Math.min(.05,(now-(prev??now))/1000);prev=now;
+    if(!lost)draw(dt);
+    requestAnimationFrame(loop);
+  });
+}
+}
+</script>
+</body></html>
