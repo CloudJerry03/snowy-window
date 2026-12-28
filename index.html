@@ -1,353 +1,218 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>눈 쌓이는 창문</title>
-<meta name="description" content="해와 달이 뜨고 지는 동안 창에 눈이 쌓입니다. 문지르면 눈이 치워집니다.">
+<title>창에 쌓이는 눈</title>
+<meta name="description" content="해와 달이 뜨고 지는 동안 창 위에 눈이 소복이 쌓입니다. 문지르면 쓸려 떨어집니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-html,body{height:100%;margin:0;background:#17181b;overflow:hidden;overscroll-behavior:none}
+@font-face{font-family:'Snow Text';src:url(data:font/woff2;base64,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) format('woff2');font-weight:100 900}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#fdfdfb}
+body{font-family:'Snow Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink,#22252b)}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#view{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#view:active{cursor:grabbing}
-#bits{pointer-events:none}
-p{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;color:#fff;font:17px/1.6 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;text-align:center;word-break:keep-all}
-p[hidden]{display:none}
+#snow{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+#snow:active{cursor:grabbing}
+main{position:fixed;left:50%;top:54%;width:min(620px,100vw - 56px);transform:translate(-50%,-50%)}
+h1{margin:0 0 clamp(74px,11vh,96px);font-size:clamp(27px,5.2vw,42px);font-weight:300;letter-spacing:-.035em;line-height:1.2;text-align:center}
+#box{box-sizing:border-box;height:clamp(118px,19vh,150px);border-radius:24px;border:1px solid var(--line,#dcdcd8);background:var(--box,#fff);box-shadow:0 6px 26px rgba(20,28,50,.07);display:flex;align-items:flex-end;justify-content:flex-end;padding:18px 24px;font-size:19px;font-weight:450;font-variant-numeric:tabular-nums}
 </style></head><body>
-<canvas id="view" role="img" aria-label="창밖으로 해와 달이 번갈아 뜨고 창에 눈이 쌓이는 풍경. 문지르면 눈이 치워진다"></canvas>
-<canvas id="bits" aria-hidden="true"></canvas>
-<p id="sorry" hidden>이 브라우저에서는 WebGL2를 쓸 수 없어 창문을 그리지 못했어요. 최신 브라우저에서 열어주세요.</p>
-
-<script id="fs" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-uniform vec2 size,pitch,sun,moon;      // CSS 픽셀, y는 아래로
-uniform float dpr,time,frame,bar,sunUp,moonUp,night;
-uniform vec2 panes;
-uniform vec3 skyTop,skyMid,skyLow,keyCol;
-uniform sampler2D snowTex,landTex,lampTex;
-out vec4 o;
-
-float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+19.)*.15;}
-
-float relief(vec2 p){                  // 눈의 두께: 가장자리는 둥글고 속은 울퉁불퉁
-  vec2 h=texture(snowTex,p/size).rg;
-  return h.g*11.+h.r*2.5+fbm(p*.03)*5.*h.g+noise(p*.22)*.8*h.r;
-}
-vec3 sky(vec2 p){
-  float y=p.y/(size.y*.74);
-  vec3 c=y<.55?mix(skyTop,skyMid,smoothstep(0.,.55,y)):mix(skyMid,skyLow,smoothstep(.55,1.,y));
-  c=mix(c,skyLow,.10*fbm(p*vec2(.004,.012)+vec2(time*.01,0)));
-  if(night>.01){                       // 별
-    vec2 g=p/19.,i=floor(g);float h=hash(i);
-    vec2 q=vec2(hash(i+3.),hash(i+9.))*.7+.15;
-    float s=step(.86,h)*smoothstep(.085,.0,length(fract(g)-q));
-    c+=s*night*(.55+.45*sin(time*(1.+h*2.)+h*90.))*(1.-smoothstep(.5,.95,y));
-  }
-  float m=min(size.x,size.y),r=m*.052;
-  float d=length(p-sun);
-  c=mix(c,vec3(1.,.90,.68),sunUp*clamp(.62*exp(-max(d-r,0.)/(m*.055))+.30*exp(-d/(m*.26)),0.,1.));
-  c=mix(c,vec3(1.,.975,.88),smoothstep(r+.8,r-.8,d)*sunUp);
-  vec2 v=p-moon;d=length(v);
-  c+=vec3(.55,.68,1.)*moonUp*(.30*exp(-d/(m*.06))+.16*exp(-d/(m*.24)));
-  float disc=smoothstep(r+.8,r-.8,d);
-  float lit=smoothstep(r*.86-1.,r*.86+3.,length(v-vec2(r*.46,-r*.2)));   // 초승달
-  float crater=1.-.16*smoothstep(.5,.72,noise(v/r*3.3+4.));
-  c=mix(c,mix(c*.9+vec3(.03,.04,.07),vec3(.98,.96,.88)*crater,lit),disc*moonUp);
-  return c;
-}
-void main(){
-  vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;
-  // 가장 가까운 유리까지의 거리. 양수면 창틀, 음수면 유리
-  vec2 id=clamp(floor((p-frame+bar*.5)/pitch),vec2(0),panes-1.),gs=pitch-bar,c0=frame+id*pitch+gs*.5;
-  vec2 e=abs(p-c0)-gs*.5+3.;
-  float d=length(max(e,0.))+min(max(e.x,e.y),0.)-3.;
-  vec3 snowLit=mix(mix(skyMid,vec3(dot(skyMid,vec3(.3,.59,.11))),.35),vec3(1),.34)*(1.-.30*night)*.95+keyCol*.13;
-  vec3 col;
-  if(d<1.){
-    col=sky(p);
-    vec4 L=texture(landTex,p/size),W=texture(lampTex,p/size);
-    vec3 haze=mix(skyLow,skyMid,.35);
-    col=mix(col,mix(haze,skyTop*.75,.42)+.05*fbm(p*.03),L.r);
-    float near=smoothstep(.62,.95,L.g);
-    vec3 ground=mix(mix(haze,snowLit,.62),snowLit,near)*(.86+.16*fbm(p*vec2(.008,.03)));
-    ground*=1.-.22*smoothstep(size.y*.74,size.y,p.y);
-    col=mix(col,ground,smoothstep(.0,.45,L.g));
-    col=mix(col,mix(skyTop*.34+vec3(.02,.05,.06),haze,.12),L.b);
-    col=mix(col,snowLit*.96,W.b);
-    float on=smoothstep(.15,.8,night);
-    col=mix(col,mix(skyTop*.5,vec3(1.,.80,.42),on),W.r);
-    col+=vec3(1.,.55,.18)*W.g*on*.75;
-    // 내리는 눈: 먼 층부터 가까운 층까지
-    for(int i=0;i<6;i++){
-      float k=float(i),s=mix(22.,120.,k/5.);
-      vec2 q=p/s;q.y-=time*mix(.95,.72,k/5.);q.x+=sin(time*.32+k*1.9+q.y*.35)*.35+k*3.7;
-      vec2 c=floor(q),f=fract(q)-.5;float h=hash(c+k*31.);
-      vec2 w=(vec2(hash(c+5.+k),hash(c+11.+k))-.5)*.62;
-      float R=mix(.055,.032,k/5.)*(.6+.8*h);
-      col=mix(col,snowLit*.6+.42,step(.38,h)*smoothstep(R,R*.35,length(f-w))*mix(.55,.85,k/5.));
-    }
-    // 유리에 쌓인 눈
-    vec2 h=texture(snowTex,p/size).rg;
-    float a=smoothstep(.16,.42,h.r+(noise(p*.35)-.5)*.16+(noise(p*.9)-.5)*.10);
-    if(a>.002){
-      vec2 x=vec2(1.6,0);
-      vec2 grad=vec2(relief(p+x.xy)-relief(p-x.xy),relief(p+x.yx)-relief(p-x.yx))/3.2;
-      vec3 n=normalize(vec3(-grad*1.5,1.));
-      vec2 src=sunUp>moonUp?sun:moon;float up=max(sunUp,moonUp);
-      vec2 to=src-p;
-      vec3 l=normalize(vec3(to/(length(to)+size.y*.25),.55));
-      float dif=dot(n,l),top=dot(n,normalize(vec3(0,-1,.7)));
-      vec3 shade=mix(skyTop,skyMid,.55)*.62+vec3(.05,.06,.09);
-      vec3 s=mix(shade,snowLit,clamp(.44+.46*top,0.,1.));
-      s+=keyCol*(max(dif,0.)-.55)*.34*up;
-      s+=keyCol*exp(-length(to)/(size.y*.30))*.20*up*(1.15-h.g);       // 눈 너머로 비치는 빛
-      s*=.95+.08*noise(p*.8);
-      float gl=step(.9965,hash(floor(p*1.0)));                          // 결정의 반짝임
-      s+=gl*(.5+.5*sin(time*1.4+hash(floor(p))*60.))*.35*(keyCol+.25);
-      s=mix(s,1.-exp(-s*2.1),.35*step(.0,s.r));
-      col=mix(col,s,a*mix(.84,1.,smoothstep(.2,.8,h.g)));
-    }
-    col*=1.-.30*exp(d/7.);             // 창틀이 유리에 드리운 그늘
-  }
-  if(d>-1.){
-    vec3 lamp=vec3(1.,.66,.36)*night*.36;
-    vec3 paint=vec3(.235,.375,.345)*(.95+.07*fbm(p*vec2(.02,.25)));
-    vec2 g=e.x>e.y?vec2(sign(p.x-c0.x),0):vec2(0,sign(p.y-c0.y));
-    float bev=smoothstep(7.,5.5,d),lift=.70+.42*bev*g.y+.14*bev*g.x;
-    lift*=1.-.35*smoothstep(1.2,0.,abs(d-6.5));
-    vec3 w=paint*(mix(skyMid,vec3(1),.25)*.62+lamp+.16)*(.42+lift);
-    col=mix(col,w,smoothstep(-.6,.6,d));
-  }
-  col+=(hash(gl_FragCoord.xy)-.5)/200.; // 하늘 띠 무늬 방지
-  o=vec4(col,1);
-}
-</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main><h1 id="say">눈 오는 아침이에요</h1><div id="box"><time id="time"></time></div></main>
+<canvas id="snow" role="img" aria-label="창 위에 쌓이는 눈. 문지르면 쓸려 떨어진다"></canvas>
 <script>
 {
 // 조절용 값
-const DAY=70;            // 하루가 지나가는 시간(초)
-const FILL=130;          // 창이 눈으로 거의 덮이기까지의 시간(초)
-const BRUSH=.055;        // 닦이는 굵기 (화면 짧은 변 기준)
-const CELL=4;            // 눈 한 칸의 크기(px). 작을수록 곱고 무겁다
-const START=.03;         // 시작 시각. 0=해돋이 .25=한낮 .5=해넘이 .75=한밤
-const HEAP=.32;          // 시작할 때 쌓여 있는 눈. 0=없음 1=거의 덮임
+const DAY=90;            // 하루가 지나가는 시간(초)
+const FLAKES=1;          // 눈송이 수 (2면 두 배로 내리고 두 배로 쌓인다)
+const PUFF=3;            // 눈송이 하나가 쌓이는 양 (1이면 보이는 크기 그대로)
+const DEEP=56;           // 창 위에 쌓이는 가장 두꺼운 높이(px)
+const BRUSH=30;          // 쓸리는 굵기(px)
+const START=.1;          // 시작 시각. 0=해돋이 .25=한낮 .5=해넘이 .75=한밤
+const HEAP=.42;          // 시작할 때 쌓여 있는 눈. 0=없음 1=가득
 
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.35:1; // 움직임 줄이기 설정이면 천천히
-const start=parseFloat(new URLSearchParams(location.search).get('time')??START)||0; // 주소에 ?time=.75 로 시작 시각 지정
-const heap=Math.max(0,Math.min(3,parseFloat(new URLSearchParams(location.search).get('snow')??HEAP)||0)); // ?snow=1 로 처음 쌓인 양 지정
-const $=id=>document.getElementById(id),cv=$('view'),bits=$('bits'),b2=bits.getContext('2d');
-const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.4:1; // 움직임 줄이기 설정이면 천천히
+const ask=new URLSearchParams(location.search),opt=(k,d)=>{const v=parseFloat(ask.get(k));return isNaN(v)?d:v}; // ?time=.75&snow=1
+const $=id=>document.getElementById(id),sky=$('sky'),cv=$('snow'),s2=sky.getContext('2d'),g=cv.getContext('2d');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k,step=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const rnd=(a,b)=>a+Math.random()*(b-a),rgb=c=>`rgb(${c.map(Math.round)})`,mix3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
+const CELL=2; // 눈 높이를 재는 가로 간격(px)
 
-// 하루의 하늘색: [시각, 위, 가운데, 지평선]
-const SKY=[[0,'3d5a8c','c58fa0','ffc28a'],[.07,'5f9fd0','a9cfe2','f7e3c4'],[.25,'4f97cf','93c5e4','dcebf0'],[.42,'5a8fc4','c0c8d4','ffd9a0'],
-  [.5,'3b4580','cf7890','ff9f62'],[.56,'1d2354','5a4684','c4647a'],[.64,'0a1233','16254f','2b3f6e'],[.88,'0a1233','16254f','2b3f6e'],[.95,'1c2a5c','5b5a90','b9809a'],[1,'3d5a8c','c58fa0','ffc28a']]
-  .map(([t,...c])=>[t,c.map(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255))]);
-const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),step=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-
-let W,H,dpr,F,B,nx,ny,px,py,gw,gh,snow,soft,tmp,pix; // F=창틀 B=창살 nx,ny=유리 칸 수 px,py=칸 간격 gw,gh=눈 격자
-let U={},tex={},lost=false;
-
-function setupGL(){
-  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(x));return x};
-  const P=gl.createProgram();
-  gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0,1);}'));
-  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));
-  gl.linkProgram(P);gl.useProgram(P);
-  U=new Proxy({},{get:(o,k)=>o[k]??=gl.getUniformLocation(P,k)});
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
-  ['snowTex','landTex','lampTex'].forEach((n,i)=>{
-    tex[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[n]);
-    for(const [k,v] of[['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[v]);
-    gl.uniform1i(U[n],i);
-  });
+// ── 색연필 결 ──────────────────────────
+function noise(n,parts){
+  const v=new Float32Array(n*n);
+  for(const [sx,sy,a] of parts){const mx=n/sx,my=n/sy,q=Array.from({length:mx*my},Math.random);
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x/sx,Y=y/sy,i=X|0,j=Y|0,f=step(0,1,X-i),k=step(0,1,Y-j),at=(a,b)=>q[b%my*mx+a%mx];v[y*n+x]+=a*mix(mix(at(i,j),at(i+1,j),f),mix(at(i,j+1),at(i+1,j+1),f),k)}}
+  return v;
+}
+const N=256,GRAIN=noise(N,[[1,1,.5],[2,2,.3],[8,2,.2]]);
+function grain(lo,hi,min,max,ctx,scale){ // 종이 결에 걸린 만큼만 남기는 무늬
+  const t=document.createElement('canvas');t.width=t.height=N;const x=t.getContext('2d'),d=x.createImageData(N,N);
+  for(let i=0;i<N*N;i++)d.data[i*4+3]=255*mix(min,max,step(lo,hi,GRAIN[i]));
+  x.putImageData(d,0,0);const p=ctx.createPattern(t,'repeat');p.setTransform(new DOMMatrix().scale(scale));return p;
 }
 
-// 창밖 풍경. 색은 시각에 따라 바뀌므로 여기서는 모양만 채널별로 그린다
-// land: R 먼 산, G 눈 덮인 언덕, B 나무와 집 / lamp: R 불 켜진 창, G 불빛 번짐, B 지붕과 나무에 앉은 눈
-function landscape(){
-  let seed=7;const r=(a,b)=>{seed=(seed*16807)%2147483647;return a+seed/2147483647*(b-a)};
-  const k=Math.min(dpr,1.5),mk=()=>{const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#000';g.fillRect(0,0,W,H);return g};
-  const g=mk(),l=mk(),u=clamp(Math.min(W,H*1.2)/800,.5,1.3);
-  const under=(c,f,op,col)=>{c.globalCompositeOperation=op;c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+4;x+=4)c.lineTo(x,f(x));c.lineTo(W,H);c.fill()};
-  const far=x=>{const q=x/u;return H*.665-u*(46*Math.abs(Math.sin(q*.0061+1))+26*Math.abs(Math.sin(q*.0137+2))+9*Math.abs(Math.sin(q*.041)))};
-  const mid=x=>H*.70-u*(22*Math.sin(x/u*.0052+.4)+9*Math.sin(x/u*.013));
-  const near=x=>H*.80-u*(20*Math.sin(x/u*.0044+3.6)+6*Math.sin(x/u*.017+1));
-  const fir=(x,y,h)=>{
-    for(const [c,col] of[[g,'#00f'],[l,'#00f']]){
-      c.globalCompositeOperation='lighten';c.fillStyle=col;
-      for(let i=0;i<4;i++){const t=y-h+h*.21*i,w=h*(.10+.065*i),b=t+h*.34;
-        c.beginPath();
-        if(c===g){c.moveTo(x,t);c.lineTo(x+w,b);c.quadraticCurveTo(x,b-h*.05,x-w,b)}
-        else{c.moveTo(x,t);c.lineTo(x-w,b);c.quadraticCurveTo(x-w*.35,b-h*.13,x+w*.12,t+h*.13)} // 왼쪽 가지에 앉은 눈
-        c.fill()}
-    }
-    g.fillRect(x-h*.025,y-h*.06,h*.05,h*.09);
-  };
-  const house=(x,y,s)=>{
-    const w=s*1.25,h=s*.62,rf=s*.6;
-    for(const c of[g,l]){c.globalCompositeOperation='multiply';c.fillStyle=c===g?'#ff0':'#000';c.fillRect(x-w*.62,y-h-rf,w*1.24,h+rf)}
-    g.globalCompositeOperation='lighten';g.fillStyle='#00f';g.fillRect(x-w/2,y-h,w,h+3);
-    g.beginPath();g.moveTo(x-w/2,y-h);g.lineTo(x,y-h-rf);g.lineTo(x+w/2,y-h);g.fill();g.fillRect(x+w*.2,y-h-rf*1.05,s*.13,rf*.7);
-    l.globalCompositeOperation='lighten';l.strokeStyle='#00f';l.lineWidth=s*.15;l.lineCap=l.lineJoin='round';
-    l.beginPath();l.moveTo(x-w*.56,y-h+s*.04);l.lineTo(x,y-h-rf);l.lineTo(x+w*.56,y-h+s*.04);l.stroke();
-    for(const d of[-.24,.24]){
-      const q=l.createRadialGradient(x+d*w,y-h*.55,0,x+d*w,y-h*.55,s*1.1);q.addColorStop(0,'#0a0');q.addColorStop(.3,'#040');q.addColorStop(1,'#000');
-      l.globalCompositeOperation='lighter';l.fillStyle=q;l.fillRect(x-s*2,y-s*2,s*4,s*4);
-      l.globalCompositeOperation='lighten';l.fillStyle='#f00';l.fillRect(x+d*w-s*.11,y-h*.76,s*.22,s*.27);
-    }
-  };
-  under(g,far,'lighten','#f00');under(g,mid,'lighten','#080');
-  for(let x=-10;x<W+20;x+=r(9,30)*u)if(Math.sin(x/u*.011+.8)+r(-.5,.5)>-.1)fir(x,mid(x)+r(2,16)*u,r(26,50)*u);
-  for(const [d,s] of[[-.28,30],[-.145,37],[-.06,28],[.13,34]]){const x=W*(.5+d*(W>H?.8:1.3));house(x,mid(x)+34*u,s*u)}
-  under(g,near,'multiply','#ff0');under(l,near,'multiply','#0f0');under(g,near,'lighten','#0f0');
-  for(let x=0;x<W;x+=r(50,190)*u)if(Math.abs(x/W-.5)>.3)fir(x,near(x)+r(6,26)*u,r(80,135)*u);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
-  gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,g.canvas);
-  gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.canvas);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+let W,H,dpr,deep=DEEP,surfs=[],tone,tg,base,bg2,shade,bite,discs={};
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*dpr));c.height=Math.max(1,Math.ceil(h*dpr));const x=c.getContext('2d');x.scale(dpr,dpr);return x};
+
+// 해와 달: 색연필로 문질러 칠한 동그라미
+function disc(R,c1,c2,moon){
+  const S=R*3,c=canvas(S,S);c.translate(S/2,S/2);c.lineCap='round';
+  c.save();c.beginPath();for(let i=0;i<=60;i++){const a=i/60*6.283,q=R*(1+.012*Math.sin(a*5+1)+.01*Math.sin(a*11));c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.clip();
+  c.fillStyle=c1;c.fillRect(-R*2,-R*2,R*4,R*4);c.rotate(-.7);c.strokeStyle=c2;
+  for(let d=-R*1.1;d<R*1.1;d+=2.1){c.globalAlpha=rnd(.12,.6)*step(-R*1.2,R*.9,d);c.lineWidth=rnd(1.5,4);c.beginPath();c.moveTo(-R*1.2,d);c.quadraticCurveTo(0,d+rnd(-4,4),R*1.2,d+rnd(-3,3));c.stroke()}
+  if(moon){c.rotate(.7);for(const [x,y,q] of[[-.3,-.25,.2],[.25,.3,.26],[.35,-.3,.12],[-.25,.42,.12]]){c.globalAlpha=.35;c.fillStyle=c2;c.beginPath();c.arc(x*R,y*R,q*R,0,7);c.fill()}}
+  c.restore();c.globalAlpha=1;c.globalCompositeOperation='destination-out';c.fillStyle=grain(.42,.72,0,moon?.4:.75,c,1/dpr);c.fillRect(-S,-S,S*2,S*2);
+  return {img:c.canvas,S};
 }
 
-// 유리 한 칸의 격자 범위 [왼쪽, 위, 오른쪽, 아래] (끝 칸 포함)
-const pane=(i,j)=>{const x=F+i*px,y=F+j*py;return [Math.ceil(x/CELL),Math.ceil(y/CELL),Math.floor((x+px-B)/CELL),Math.floor((y+py-B)/CELL)]};
-let list=[];
+// ── 눈이 앉는 자리 ─────────────────────
+function surface(x0,x1,f,max,hold,open){
+  const n=Math.round((x1-x0)/CELL)+1,s={x0,n,max,hold,open,base:new Float32Array(n),h:new Float32Array(n),v:new Float32Array(n),t:new Float32Array(n),spill:[0,0]};
+  for(let i=0;i<n;i++)s.base[i]=f(x0+i*CELL);surfs.push(s);return s;
+}
+const top=(s,i)=>s.base[i]-s.h[i];
+function deposit(s,x,area,wide=1){
+  const w=clamp(Math.sqrt(area)*1.3*wide,5,34)/CELL,c=(x-s.x0)/CELL,a=Math.max(0,Math.ceil(c-w)),z=Math.min(s.n-1,Math.floor(c+w));let sum=0;
+  for(let i=a;i<=z;i++)sum+=1-((i-c)/w)**2;
+  if(sum>0)for(let i=a;i<=z;i++)s.h[i]+=area/CELL*(1-((i-c)/w)**2)/sum;
+}
+function plow(s,x,dir,area){
+  const m=Math.round(84/CELL),i0=Math.round((x-s.x0)/CELL),w=[];let sum=0;
+  for(let k=0;k<m;k++){const i=i0+dir*k;if(i<0||i>=s.n)break;const q=Math.max(0,deep*1.12-s.h[i])*step(0,.12,k/m)*(1-step(.55,1,k/m));w.push(q);sum+=q}
+  const put=Math.min(area,sum*CELL*.5);if(put>0)w.forEach((q,k)=>s.h[i0+dir*k]+=put/CELL*q/sum);
+  return area-put; // 다 못 쌓은 만큼은 떨어진다
+}
+// 너무 가파르면 옆으로 무너지고, 모서리에 몰리면 아래로 떨어진다
+function relax(s,dt,quiet){
+  const {h,n}=s,lim=s.hold*CELL;
+  for(let k=0;k<6;k++)for(let q=1;q<n;q++){const i=k&1?n-q:q,d=top(s,i-1)-top(s,i),e=Math.abs(d)-lim;
+    if(e>0){const m=d<0?Math.min(h[i-1],e*.4):-Math.min(h[i],e*.4);h[i-1]-=m;h[i]+=m}}
+  if(s.open)for(const e of[0,1]){const i=e?n-1:0,o=h[i]-30;if(o>0){h[i]-=o*.4;s.spill[e]+=o*.4*CELL}
+    if(s.spill[e]>70){if(!quiet)puff(s.x0+(e?(n-1)*CELL+4:-4),s.base[i]-6,s.spill[e],(e?1:-1)*rnd(6,26),0);s.spill[e]=0}}
+  const f=Math.min(.2,dt*2.2);let a=h[0];for(let i=1;i<n-1;i++){const q=h[i],c=a+h[i+1]-2*q;h[i]+=c*f;a=q} // 봉우리는 천천히 둥글어진다
+  const c=dt*1.1/s.max**2;for(let i=0;i<n;i++)h[i]-=Math.min(h[i],h[i]*h[i]*c); // 제 무게에 눌려 다져진다
+}
+
+// ── 내리는 눈 ───────────────────────────
+const flakes=[],bits=[];
+const flake=(f={},any)=>{const d=Math.random()**1.7;return Object.assign(f,{x:rnd(-30,W+30),y:any?rnd(-20,H):rnd(-50,-6),r:1.1+d*2.3,v:rnd(44,64)+d*38,a:rnd(0,6.3),p:rnd(0,6.3),w:rnd(.6,1.5),vx:0,vy:0,l:rnd(.55,1),k:rnd(.45,1)})};
+function puff(x,y,area,vx,vy){if(bits.length<600)bits.push({x,y,area,r:clamp(Math.sqrt(area/3.14),1.4,11),vx,vy,a:rnd(0,6),s:Math.random()})}
+function hit(x,y0,y1){
+  for(const s of surfs){const i=Math.round((x-s.x0)/CELL);if(i<0||i>=s.n)continue;const t=top(s,i);if(y1>=t&&(s===surfs[1]||y0<=t+5))return s}
+}
+let clock=opt('time',START)*DAY,time=0;
+function move(dt){
+  const wind=Math.sin(time*.13)*12+Math.sin(time*.37)*6;
+  for(const f of flakes){
+    f.vx*=1-2*dt;f.vy*=1-2*dt;const y0=f.y;
+    f.x+=(wind*f.v/70+Math.sin(time*f.w+f.p)*10+f.vx)*dt;f.y+=(f.v+f.vy)*dt;f.a+=dt*.8*(f.k-.7);
+    if(f.x<-40)f.x+=W+80;else if(f.x>W+40)f.x-=W+80;
+    const s=f.v+f.vy>0&&hit(f.x,y0,f.y); // 보이는 눈송이가 닿은 바로 그 자리에 쌓인다
+    if(s){deposit(s,f.x,f.r*f.r*3.14*PUFF);flake(f)}else if(f.y>H+20)flake(f);
+  }
+  for(let i=bits.length;i--;){const b=bits[i],y0=b.y;b.vy+=520*dt;b.vx*=1-1.1*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=dt*3;
+    const s=b.vy>0&&hit(b.x,y0,b.y);if(s)deposit(s,b.x,b.area);
+    if(s||b.y>H+30||b.x<-30||b.x>W+30){bits[i]=bits.at(-1);bits.pop()}}
+  for(const s of surfs)relax(s,dt);
+}
+
+// 쓸기: 닿은 눈을 움직이는 쪽으로 밀어 쌓고, 일부는 가루로 날린다
+function sweep(ax,ay,bx,by,dt,R){
+  const L=Math.hypot(bx-ax,by-ay);if(L<.5)return;
+  const n=Math.ceil(L/5),vx=clamp((bx-ax)/dt,-620,620),vy=clamp((by-ay)/dt,-420,420),side=Math.abs(bx-ax)/L,dir=Math.sign(bx-ax);
+  for(let k=1;k<=n;k++){const X=mix(ax,bx,k/n),Y=mix(ay,by,k/n);
+    for(const s of surfs){
+      const c=(X-s.x0)/CELL,q=R/CELL,a=Math.max(0,Math.ceil(c-q)),z=Math.min(s.n-1,Math.floor(c+q));let got=0,hy=0;
+      for(let i=a;i<=z;i++){const film=2.2+1.3*Math.sin(i*.13)+Math.sin(i*.041),e=Math.sqrt(Math.max(0,R*R-((i-c)*CELL)**2)),t=top(s,i); // 얇은 막은 남는다
+        if(s.h[i]<=film||t>Y+e||s.base[i]<Y-e-4)continue;
+        const m=Math.min(s.h[i]-film,Y+e-t)*.75;if(m<=0)continue;s.h[i]-=m;got+=m*CELL;hy+=m*CELL*t}
+      if(got<.5)continue;
+      let fly=got*mix(1,.28,side);const x=X+dir*(R+9),end=s.x0+(s.n-1)*CELL;
+      if(got>fly){if(x>s.x0&&x<end)fly+=plow(s,x,dir,got-fly);else fly=got}      // 창 끝을 넘으면 떨어진다
+      s.fly=(s.fly||0)+fly;
+      if(s.fly>26){const m=Math.min(6,Math.ceil(s.fly/60));for(let j=0;j<m;j++)puff(clamp(X+dir*R*.6,-20,W+20)+rnd(-R,R)*.5,hy/got-rnd(0,8),s.fly/m,vx*rnd(.2,.6)+rnd(-40,40),Math.min(0,vy*.4)-rnd(50,170));s.fly=0}
+    }
+    for(const f of flakes){const d=Math.hypot(f.x-X,f.y-Y);if(d<R*2){const m=(1-d/R/2)*.3/n;f.vx+=vx*m;f.vy+=vy*m}}
+  }
+}
+
+// ── 그리기 ─────────────────────────────
+// 눈더미 세로 한 줄의 파란 그늘: 맨 위는 살짝, 바로 아래는 하얗게, 밑으로 갈수록 파랗게
+function shading(){
+  const w=512,h=64,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h),big=noise(512,[[64,32,.6],[32,16,.4]]);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=j/h,b=big[j*w+i]-.5;
+    d.data.set([128,166,226,255*clamp(.30*(1-step(0,.09,v))+.12+.42*step(.10+b*1.3,1+b*.9,v)+b*.55,.02,.75)],(j*w+i)*4)}
+  x.putImageData(d,0,0);return c;
+}
+let dark=0;
+function smooth(s){ // 윤곽을 둥글게
+  const {n,h,v,t}=s;v.set(h);for(const r of s.open?[8,6,4]:[7,5,3]){t.set(v);let q=0;for(let i=-r;i<=r;i++)q+=t[clamp(i,0,n-1)];for(let i=0;i<n;i++){v[i]=q/(2*r+1);q+=t[Math.min(n-1,i+r+1)]-t[Math.max(0,i-r)]}}
+  if(s.open)for(let i=0;i<n;i++){const d=Math.min(i,n-1-i)*CELL,q=Math.max(8,Math.min(26,v[i]*.6));if(d<q)v[i]*=Math.sqrt(1-(1-d/q)**2)*.94+.06} // 양 끝은 베개처럼 둥글게
+}
+function outline(c,s){
+  const {n,v,x0}=s,a=s.open?7:0;
+  c.beginPath();c.moveTo(x0-(s.open?Math.min(5,v[0]*.4):0),s.base[0]+1);
+  for(let i=0;i<n;i++)c.lineTo(x0+i*CELL,s.base[i]-v[i]);
+  c.lineTo(x0+(n-1)*CELL+(s.open?Math.min(5,v[n-1]*.4):0),s.base[n-1]+1);
+  for(let i=n-1;i>=0;i-=2)c.lineTo(x0+i*CELL,s.base[i]+(s.open?Math.min(6,v[i]*.22)*(.75+.25*Math.sin(i*.09)):4)); // 창 위로 살짝 늘어진 밑단
+  c.closePath();
+}
+function render(){
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(dpr,0,0,dpr,0,0);
+  const white=rgb(mix3([244,248,255],[222,231,248],dark)),fleck=rgb(mix3([126,164,226],[214,226,250],dark));
+  g.fillStyle=fleck;
+  for(const f of flakes){g.globalAlpha=f.l;g.beginPath();g.ellipse(f.x,f.y,f.r,f.r*f.k*.8,f.a,0,6.284);g.fill()}
+  g.globalAlpha=1;
+  tg.setTransform(dpr,0,0,dpr,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,W,H);bg2.clearRect(0,0,W,H);
+  bg2.fillStyle=white;
+  for(const s of surfs){smooth(s);outline(bg2,s);bg2.fill();
+    tg.save();outline(tg,s);tg.clip();tg.setTransform(1,0,0,1,0,0);for(let i=0;i<s.n;i++){const v=s.v[i],a=Math.round((s.x0+(i-.5)*CELL)*dpr),z=Math.round((s.x0+(i+.5)*CELL)*dpr);if(v>.4)tg.drawImage(shade,(i+(s.open?0:137))%512,0,1,64,a,(s.base[i]-v)*dpr,z-a,(v+(s.open?7:1))*dpr)}tg.restore()}
+  // 쓸려 날아가는 눈도 같은 질감으로
+  for(const b of bits){const p=c=>{c.beginPath();for(let k=0;k<9;k++){const a=b.a+k/9*6.283,q=b.r*(.82+.3*Math.abs(Math.sin(k*2.3+b.s*9)));c.lineTo(b.x+Math.cos(a)*q,b.y+Math.sin(a)*q*.85)}c.closePath();c.fill()};p(bg2);tg.fillStyle='rgba(128,166,226,.4)';p(tg)}
+  // 색연필 결만큼 파란 칠을 걷어내고, 가장자리도 보슬보슬하게
+  tg.globalCompositeOperation='destination-out';tg.fillStyle=bite;tg.fillRect(0,0,W,H);
+  g.drawImage(base,0,0,W,H);g.globalAlpha=mix(.92,.8,dark);g.drawImage(tone,0,0,W,H);g.globalAlpha=1;
+}
+
+const PAGE=[[0,[255,243,232]],[.09,[253,253,251]],[.4,[253,252,249]],[.5,[253,226,214]],[.57,[112,104,140]],[.64,[29,34,50]],[.9,[29,34,50]],[.96,[128,120,150]],[1,[255,243,232]]];
+let said='',told='';
+function scene(){
+  const t=((clock/DAY)%1+1)%1,a=t*6.28319,e=Math.sin(a);let i=0;while(PAGE[i+1][0]<t)i++;
+  const c=mix3(PAGE[i][1],PAGE[i+1][1],(t-PAGE[i][0])/(PAGE[i+1][0]-PAGE[i][0])),lum=(c[0]*.3+c[1]*.59+c[2]*.11)/255;dark=1-step(.2,.9,lum);
+  s2.setTransform(dpr,0,0,dpr,0,0);s2.fillStyle=rgb(c);s2.fillRect(0,0,W,H);
+  for(const [d,s] of[[discs.sun,1],[discs.moon,-1]]){const y=H*1.12-Math.sin(a)*s*H*.96;if(y<H+d.S)s2.drawImage(d.img,W/2-Math.cos(a)*s*W*.44-d.S/2,y-d.S/2,d.S,d.S)}
+  const st=document.documentElement.style,light=lum<.56;
+  st.setProperty('--ink',light?'#f3f5fa':'#22252b');st.setProperty('--box',rgb(mix3([255,255,255],[41,47,66],dark)));st.setProperty('--line',rgb(mix3([220,221,219],[72,80,104],dark)));
+  const m=Math.floor(((t*24+6)%24)*6)*10,h=m/60|0,say='눈 오는 '+(h<5?'밤':h<7?'새벽':h<11?'아침':h<16?'한낮':h<19?'해 질 녘':'밤')+'이에요',tell=`${h<12?'오전':'오후'} ${h%12||12}:${String(m%60).padStart(2,'0')}`;
+  if(say!==said)$('say').textContent=said=say;if(tell!==told)$('time').textContent=told=tell;
+}
 
 function resize(){
-  const w=innerWidth,h=innerHeight;if(!w||!h||(w===W&&h===H&&!lost))return;
-  const old=snow&&{snow,gw,gh};
-  W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(W*H)));
-  cv.width=W*dpr;cv.height=H*dpr;bits.width=W*dpr;bits.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);
-  const m=Math.min(W,H);F=clamp(m*.04,14,34);B=clamp(m*.022,9,18);
-  nx=W>H*1.1?3:2;ny=H>W*1.5?3:2;px=(W-2*F+B)/nx;py=(H-2*F+B)/ny;
-  gw=Math.ceil(W/CELL)+1;gh=Math.ceil(H/CELL)+1;
-  snow=new Float32Array(gw*gh);soft=new Float32Array(gw*gh);tmp=new Float32Array(gw*gh);pix=new Uint8Array(gw*gh*2);
-  list=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)list.push(pane(i,j));
-  if(old)for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)snow[y*gw+x]=old.snow[Math.min(old.gh-1,y*old.gh/gh|0)*old.gw+Math.min(old.gw-1,x*old.gw/gw|0)]; // 창 크기가 바뀌어도 쌓인 눈은 그대로
-  else{fall(FILL*heap);if(heap>.25)doodle()}
-  landscape();
+  const w=innerWidth,h=innerHeight;if(!w||!h||w===W&&h===H)return;
+  const old=surfs;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/(W*H)));
+  for(const c of[sky,cv]){c.width=W*dpr;c.height=H*dpr}
+  tg=canvas(W,H);tone=tg.canvas;bg2=canvas(W,H);base=bg2.canvas;shade??=shading();bite=grain(.36,.66,.02,.86,tg,1/dpr);
+  const R=clamp(Math.min(W,H)*.075,34,62);discs={sun:disc(R,'#ffd98a','#f2a13c'),moon:disc(R*.9,'#fbf6e2','#c9cfe0',true)};
+  const b=$('box').getBoundingClientRect(),q=24;surfs=[];deep=Math.min(DEEP,b.width*.115);
+  surface(b.left+2,b.right-2,x=>{const d=Math.max(0,b.left+q-x,x-b.right+q);return b.top+q-Math.sqrt(Math.max(0,q*q-d*d))},deep,1.5,true); // 창 위
+  surface(-CELL*4,W+CELL*4,()=>H+2,deep*.8,.6,false);                                                                           // 화면 바닥
+  if(old.length)surfs.forEach((s,k)=>{for(let i=0;i<s.n;i++)s.h[i]=old[k].h[i*old[k].n/s.n|0]}); // 창 크기가 바뀌어도 쌓인 눈은 그대로
+  else{const k=opt('snow',HEAP);for(const s of surfs){
+    if(s.open){const p=[[.0,.30,.95],[.64,1,1.08]];for(let i=0;i<s.n;i++){const x=i/(s.n-1);let q=.10+.03*Math.sin(x*19);
+      for(const [a,z,m] of p){const e=Math.abs((x-(a+z)/2)/((z-a)/2));if(e<1)q=Math.max(q,m*(1-e**3.2)**.6*(1+.07*Math.sin(x*21+a*5)))}s.h[i]=q*deep*Math.min(1.6,k/.5)}for(let i=0;i<20;i++)relax(s,0,true);continue}
+    const w=s.n*CELL,all=w*s.max*k*.35;for(let a=0;a<all;){const v=rnd(40,150);deposit(s,s.x0+Math.random()*w,v,1.6);a+=v}
+    for(let i=0;i<60;i++)relax(s,0,true)}}
+  flakes.length=0;const n=clamp(W*H/5200,70,300)*FLAKES;while(flakes.length<n)flakes.push(flake({},true));
 }
+resize();addEventListener('resize',resize);
 
-const blob=(cx,cy,r,a)=>{for(let y=Math.max(0,cy-r|0);y<=Math.min(gh-1,cy+r);y++)for(let x=Math.max(0,cx-r|0);x<=Math.min(gw-1,cx+r);x++){
-  const d=((x-cx)**2+(y-cy)**2)/(r*r);if(d<1){const i=y*gw+x;snow[i]=Math.min(1,snow[i]+a*(1-d))}}};
-const surface=(x,p)=>{let y=p[1];while(y<=p[3]&&snow[y*gw+x]<.45)y++;return y}; // 그 줄에서 눈이 시작되는 높이
+// 마우스는 움직이기만 해도 쓸리고, 누르고 밀면 더 넓게 쓸린다. 손가락은 드래그
+const last=new Map();
+const rub=e=>{const p=last.get(e.pointerId),x=e.clientX,y=e.clientY;
+  if(p)sweep(p.x,p.y,x,y,Math.max(.008,(e.timeStamp-p.t)/1000),BRUSH*(e.pointerType==='mouse'&&!e.buttons?.55:1));last.set(e.pointerId,{x,y,t:e.timeStamp})};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);rub(e)});cv.addEventListener('pointermove',rub);
+for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse')last.delete(e.pointerId)});
 
-// 한 송이를 쌓는다: 떨어진 자리에서 더 낮은 쪽으로 굴러가 멈춘다
-function settle(p,x,r,a){
-  let y=surface(x,p);
-  for(let n=0;n<14;n++){
-    const L=x-2>=p[0]?surface(x-2,p):-1,R=x+2<=p[2]?surface(x+2,p):-1,d=Math.max(L,R);
-    if(d<=y+2)break;
-    x+=R>L||R===L&&Math.random()<.5?2:-2;y=d;
-  }
-  blob(x,Math.min(y,p[3]),r,a);
-  return y;
-}
-let owed=0;
-function fall(sec){
-  owed+=sec*gw*gh/FILL/4.2;
-  for(;owed>1;owed--){
-    const p=list[Math.random()*list.length|0],w=p[2]-p[0],h=p[3]-p[1];
-    if(Math.random()<.86){ // 창살 위에 쌓이는 눈. 바람이 모는 구석이 조금 더 높다
-      let u=Math.random();if(Math.random()<.22)u=Math.random()<.5?u*u*.45:1-u*u*.45;
-      const x=Math.round(p[0]+u*w);
-      if(surface(x,p)>p[1]+h*.07)settle(p,x,rnd(1.8,3.6),.42);
-    }else{ // 유리에 달라붙는 눈. 아래쪽에 더 많다
-      const v=Math.random()**.6;blob(p[0]+Math.random()*w,p[1]+v*h,rnd(.9,2.3),rnd(.15,.5));
-    }
-  }
-}
-
-// 눈 치우기. a에서 b까지 굵기 r(px)로 밀어낸다
-function wipe(ax,ay,bx,by,r,quiet){
-  const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,R=r*1.35;let gone=0;
-  for(let y=Math.max(0,(Math.min(ay,by)-R)/CELL|0);y<=Math.min(gh-1,(Math.max(ay,by)+R)/CELL);y++)for(let x=Math.max(0,(Math.min(ax,bx)-R)/CELL|0);x<=Math.min(gw-1,(Math.max(ax,bx)+R)/CELL);x++){
-    const X=x*CELL,Y=y*CELL,t=L?clamp(((X-ax)*dx+(Y-ay)*dy)/L,0,1):0,d=Math.hypot(X-ax-dx*t,Y-ay-dy*t),i=y*gw+x;
-    if(d<R&&snow[i]>0){const keep=step(r*.8,R,d),v=snow[i]*keep;gone+=snow[i]-v;snow[i]=v}
-  }
-  if(quiet)return;
-  // 밀려난 눈은 덩어리로 떨어져 아래에 다시 쌓인다
-  let n=Math.min(26,gone*.16);n=(n|0)+(Math.random()<n%1);
-  const s=Math.sqrt(L)||1;
-  for(;n-->0&&chunks.length<500;){const t=Math.random(),q=rnd(-1,1);
-    chunks.push({x:ax+dx*t-dy/s*q*r,y:ay+dy*t+dx/s*q*r,vx:clamp(dx*2,-150,150)*rnd(.2,1)+rnd(-25,25),vy:clamp(dy*2,-160,120)*rnd(.2,1),r:rnd(1.2,4.6)*(Math.random()<.15?1.7:1),a:rnd(0,6)})}
-}
-// 처음 화면: 누가 손가락으로 그려 둔 얼굴. 문지를 수 있다는 신호이기도 하다
-function doodle(){
-  const p=list[(ny-1)*nx+(nx===3?1:0)].map(v=>v*CELL),h=p[3]-p[1],s=Math.min(h*.1,(p[2]-p[0])*.16),x=(p[0]+p[2])/2,y=p[3]-s*1.35,r=Math.max(5,s*.14);
-  wipe(x-s*.5,y-s*.62,x-s*.5,y-s*.25,r,1);wipe(x+s*.5,y-s*.62,x+s*.5,y-s*.25,r,1);
-  for(let i=0;i<12;i++){const f=k=>{const a=.35+k/12*2.44;return [x+Math.cos(a)*s,y+Math.sin(a)*s*.85]};wipe(...f(i),...f(i+1),r,1)}
-}
-
-const chunks=[];
-function drawChunks(dt,light){
-  b2.setTransform(dpr,0,0,dpr,0,0);b2.clearRect(0,0,W,H);
-  if(!chunks.length)return;
-  b2.fillStyle=light;
-  for(let i=chunks.length;i--;){
-    const c=chunks[i];c.vy+=620*dt;c.vx*=1-1.6*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=dt*3;
-    const ii=clamp(Math.floor((c.x-F)/px),0,nx-1),jj=clamp(Math.floor((c.y-F)/py),0,ny-1),p=list[jj*nx+ii],gx=clamp(Math.round(c.x/CELL),p[0],p[2]);
-    const cy=c.y/CELL;
-    if(c.vy>90&&(cy>=p[3]-1||snow[clamp(cy|0,0,gh-1)*gw+gx]>.6)){if(Math.random()<.6)settle(p,gx,c.r/CELL+1.1,.3);chunks[i]=chunks[chunks.length-1];chunks.pop();continue}
-    b2.beginPath();b2.ellipse(c.x,c.y,c.r,c.r*.74,c.a,0,6.3);b2.fill();
-  }
-  // 눈은 창밖에 있으므로 창틀 뒤로 지나간다
-  b2.clearRect(0,0,W,F);b2.clearRect(0,H-F,W,F);b2.clearRect(0,0,F,H);b2.clearRect(W-F,0,F,H);
-  for(let i=1;i<nx;i++)b2.clearRect(F+i*px-B,0,B,H);
-  for(let j=1;j<ny;j++)b2.clearRect(0,F+j*py-B,W,B);
-}
-
-// 눈 두께를 부드럽게 번지게 해서 도톰한 입체로 만든다
-function blur(src,dst,n,m,sn,sm,r){
-  const k=1/(2*r+1);
-  for(let j=0;j<m;j++){let s=0;const o=j*sm;for(let i=-r;i<=r;i++)s+=src[o+clamp(i,0,n-1)*sn];
-    for(let i=0;i<n;i++){dst[o+i*sn]=s*k;s+=src[o+Math.min(n-1,i+r+1)*sn]-src[o+Math.max(0,i-r)*sn]}}
-}
-function uploadSnow(){
-  blur(snow,tmp,gw,gh,1,gw,3);blur(tmp,soft,gh,gw,gw,1,3);blur(soft,tmp,gw,gh,1,gw,2);blur(tmp,soft,gh,gw,gw,1,2);
-  for(let i=0;i<snow.length;i++){pix[i*2]=snow[i]*255;pix[i*2+1]=soft[i]*255}
-  gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,gw,gh,0,gl.RG,gl.UNSIGNED_BYTE,pix);
-}
-
-let clock=start*DAY,wind=0;
-function draw(dt){
-  clock+=dt*calm;wind+=dt*calm;fall(dt*calm);
-  const t=((clock/DAY)%1+1)%1,a=t*Math.PI*2;
-  let i=0;while(SKY[i+1][0]<t)i++;
-  const k=(t-SKY[i][0])/(SKY[i+1][0]-SKY[i][0]),[top,mid,low]=[0,1,2].map(n=>mix3(SKY[i][1][n],SKY[i+1][1][n],k));
-  const arc=s=>[W/2-Math.cos(a)*s*W*.42,H*.70-Math.sin(a)*s*H*.54],e=Math.sin(a);
-  const sunUp=step(-.16,.02,e),moonUp=step(-.16,.02,-e);
-  const dark=step(.02,.5,-e),key=e>0?mix3([1,.62,.34],[1,.93,.80],step(0,.5,e)):mix3([.6,.42,.5],[.42,.52,.78],dark);
-  uploadSnow();
-  gl.uniform2f(U.size,W,H);gl.uniform2f(U.pitch,px,py);gl.uniform2f(U.panes,nx,ny);
-  gl.uniform2f(U.sun,...arc(1));gl.uniform2f(U.moon,...arc(-1));
-  for(const [n,v] of Object.entries({dpr,time:wind,frame:F,bar:B,sunUp,moonUp,night:dark}))gl.uniform1f(U[n],v);
-  for(const [n,v] of Object.entries({skyTop:top,skyMid:mid,skyLow:low,keyCol:key}))gl.uniform3f(U[n],...v);
-  gl.drawArrays(gl.TRIANGLES,0,3);
-  const lit=mix3(mid,[1,1,1],.42).map((v,n)=>Math.min(255,(v*(1-.25*dark)+key[n]*.16)*255|0));
-  drawChunks(dt,`rgb(${lit})`);
-}
-
-if(!gl)$('sorry').hidden=false;
-else{
-  setupGL();resize();addEventListener('resize',resize);
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
-  cv.addEventListener('webglcontextrestored',()=>{setupGL();resize();lost=false});
-  // 마우스는 움직이기만 해도, 손가락은 드래그하면 치워진다. 누르고 밀면 더 넓게
-  const last=new Map(),rub=e=>{
-    const r=Math.max(20,Math.min(W,H)*BRUSH)*(e.pointerType==='mouse'&&!e.buttons?.6:1);
-    for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const [x,y]=last.get(e.pointerId)??[q.clientX,q.clientY];wipe(x,y,q.clientX,q.clientY,r);last.set(e.pointerId,[q.clientX,q.clientY])}
-  };
-  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);rub(e)});
-  cv.addEventListener('pointermove',rub);
-  for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse')last.delete(e.pointerId)});
-  let prev;
-  requestAnimationFrame(function loop(now){
-    const dt=Math.min(.05,(now-(prev??now))/1000);prev=now;
-    if(!lost)draw(dt);
-    requestAnimationFrame(loop);
-  });
-}
+let prev;
+requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-(prev??now))/1000)*calm;prev=now;time+=dt;clock+=dt;move(dt);scene();render();requestAnimationFrame(loop)});
 }
 </script>
 </body></html>
