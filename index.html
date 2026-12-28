@@ -4,15 +4,16 @@
 <meta name="description" content="지금 시각에 맞춰 해와 달이 뜨고, 작은 마을에 눈이 쌓입니다. 문지르면 쓸려 떨어집니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:'Snow Text';src:url(data:font/woff2;base64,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) format('woff2');font-weight:100 900}
+@font-face{font-family:'Snow Text';src:url(data:font/woff2;base64,d09GMgABAAAAAAPMAA0AAAAABqgAAAN9AAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAGYAA8CodYhkMBNgIkAzQLHAAEIAUGByAXJBgeGxQFUZQOxmSAj8O42XpSeYoBVRxhTINN8HzK/Xdu8pjkC1iC0xvddlDnfmcrEZWQ4fXy00leAR+fwiYlclfZw8SpUyf7WxPh83/v9N0/B37TD5ThGAPXxihKCzQLOJA1qfOONy0jz7ZlRiLsseRWp/rZDxDAkE0u0r1n/+FECAB4DwAEdEi+EgS1SaUD/XBdJtIongBE4OSIfqMGcox62urDPtP/tzJveI6KV2eH+SiY0MNkNILtAOUIjQqKNrTtKF4vi/66f1ArESOUmUACSD3IPiAecLiGQtCUsri2ld7HxoQzq20gNyfWss7J+9zLW2bTHZGVd+3m23Dnjtl0C1bY8bsi84bLKBsww8bdvSsrL6OGGtCxFbeGD4/Bvb1zuZHvfRv583rVsituB8JpjdhpTmZZZTGYYPpoOw83/GKYj18ZafeuiU1HylPHPbSbc4UbbN7OMbsKVm7dvszfdysbO89JDLNfDu/K9zuKQh2R8/EH3CTv9P3v1MuYxN16KisauXbndUL17p0r7Efnyd2Ddnw/K/aZsQPy++lw3WxFRePcauVq/VRlZd3UamXmT1LEMHRR49iHYZo8/z2NUSpxUMpcLwm4linLjxpy/om+CiKoOCGW1oHw/BKVVFBXnKoWOgC9e7dAfAA3JTAK8BaqOKLURURk5Ifi/PriXD9FWhG2U2YoiUpfGERQUYAmA+hUAgMRzxAShwUsYiplhQ0DX3OfTRPzV+Xoxfvia16fJTnaHdqzeTXdleV1vVVya4FRdloHB1WIT43mpHTa59FGpI1rLnV2P4+RiW8Z4EIq8hEvFsWGdnDjc21rtaEpfqFiVFpfUWiUprPF4Kok/VsxZDMkjs6CATGKTy5Up1tnj/i+0X2Brz3qzMJAQgoD1ZlIg+Ti/xFJYXJDsV7fUCyHKZIMm3GmprwXs+ERiKgUmISHY6KwMpckACIlLRA4hAQOEJn4paO7e/R8kpn1JD3tUVbmozQCZVg6y2vC+INsIQKsYz0/VD8EUFCzreP1pLj23yJavwN4cWfBY0y9MMff8L7hX/okEEYBIPBj5yLxDPJwDoKLx+Sqq1IaN5aiCA1IRDOaUoXn327kLz1lEesQIEbqyWMwQQRFLmEIAGg0ACG8JH4uNbhbEo98/e8gsNV/+DMyZ5Ce0u/0YUadR7zYXk/eBJDvrKF7yVQA) format('woff2');font-weight:100 900}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#fdfdfb}
-body{font-family:'Snow Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink,#22252b)}
+body{font-family:'Snow Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#22252b}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #snow{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 #snow:active{cursor:grabbing}
-time{position:fixed;left:50%;top:calc(60vh - 32px);transform:translate(-50%,-100%);font-size:clamp(76px,17vmin,136px);font-weight:200;letter-spacing:0;line-height:.9;white-space:nowrap}
+time{position:fixed;left:50%;top:40%;opacity:0;pointer-events:none}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="glass" aria-hidden="true"></canvas>
 <time id="time"></time>
 <canvas id="snow" role="img" aria-label="작은 집 세 채가 있는 마을에 눈이 쌓인다. 문지르면 쓸려 떨어진다"></canvas>
 <script>
@@ -23,11 +24,12 @@ const PUFF=2;            // 눈송이 하나가 쌓이는 양 (1이면 보이는
 const DEEP=13;           // 선 위에 쌓이는 가장 두꺼운 높이(px)
 const BRUSH=22;          // 쓸리는 굵기(px)
 const HEAP=.4;           // 시작할 때 쌓여 있는 눈. 0=없음 1=가득
+const LOOK='ice';        // 숫자의 재질. 'ice'=고드름 'glass'=유리
 const LAT=37.5,NOON=12.5;// 해 뜨고 지는 시각을 계산할 위도와, 해가 가장 높은 시각 (서울)
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.4:1; // 움직임 줄이기 설정이면 천천히
 const ask=new URLSearchParams(location.search),opt=(k,d)=>{const v=parseFloat(ask.get(k));return isNaN(v)?d:v}; // ?time=21.5&snow=1 (21시 30분)
-const $=id=>document.getElementById(id),sky=$('sky'),cv=$('snow'),s2=sky.getContext('2d'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id),sky=$('sky'),cv=$('snow'),s2=sky.getContext('2d',{willReadFrequently:true}),g=cv.getContext('2d');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k,step=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 const rnd=(a,b)=>a+Math.random()*(b-a),rgb=c=>`rgb(${c.map(Math.round)})`,mix3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 const CELL=1; // 눈 높이를 재는 가로 간격(px)
@@ -132,6 +134,54 @@ function sweep(ax,ay,bx,by,dt,R){
   }
 }
 
+// ── 숫자: 유리나 얼음 덩어리 ───────────────
+// 글자 모양에서 두께를 계산하고, 그 볼록한 면으로 뒤의 하늘·해·달을 휘어 보이게 한다
+const look=ask.get('look')||LOOK,ice=look==='ice',gx=$('glass').getContext('2d');const WAVY=ice&&noise(512,[[64,64,.5],[32,32,.3],[8,16,.2]]),FROST=ice&&noise(512,[[4,4,.22],[8,8,.28],[16,16,.2],[64,64,.3]]);let block,ready=false;
+function carve(text){
+  const F=clamp(Math.min(W,H)*.19,84,150),pad=Math.round(F*.3),m=canvas(10,10);m.font=`${F}px 'Snow Text'`;
+  const wide=m.measureText(text).width,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;x.fillText(text,pad,pad+F*.72);x.strokeText(text,pad,pad+F*.72);
+  let seed=7;for(const q of text)seed=seed*31+q.charCodeAt(0)|0;const rand=()=>(seed=Math.imul(seed^seed>>>15,2246822519)+3266489917|0,(seed>>>8)/16777216);
+  if(ice){ // 획의 아랫면마다 고드름을 매단다
+    const a=x.getImageData(0,0,cw,ch).data,on=(i,j)=>j<ch&&a[(j*cw+i)*4+3]>128;
+    let next=0;for(let i=0;i<cw;i++){if(i<next)continue;let hung=false;
+      for(let j=1;j<ch;j++)if(on(i,j-1)&&!on(i,j)){let gap=0;while(j+gap<ch&&!on(i,j+gap))gap++;const low=j+gap>=ch;
+        const k0=rand(),len=F*(low?.05+.15*k0**2:.03+.09*k0**2),q=F*(.013+.013*k0),X=i/dpr,Y=j/dpr-F*.02,e=q*2.1*dpr,up=j-F*.035*dpr|0;if(!low&&gap/dpr<len*1.8||!on(i-e|0,up)||!on(i+e|0,up))continue;
+        x.beginPath();for(const e of[-1,1])for(let k=0;k<=14;k++){const v=e<0?k/14:1-k/14;x.lineTo(X+e*q*((1-v)**.75+1.3*Math.exp(-v*9)*(1-v)),Y+v*(len+F*.02))}x.fill();hung=true}
+      next=i+(hung?F*(.06+.075*rand()):F*.015)*dpr}
+  }
+  const px=x.getImageData(0,0,cw,ch).data,n=cw*ch,d=new Float32Array(n),R=F*.052*dpr; // 가장자리까지의 거리 → 볼록한 두께
+  for(let i=0;i<n;i++)d[i]=px[i*4+3]>127?1e4:0;
+  for(let j=1;j<ch;j++)for(let i=1;i<cw-1;i++){const k=j*cw+i;if(d[k])d[k]=Math.min(d[k],d[k-1]+1,d[k-cw]+1,d[k-cw-1]+1.414,d[k-cw+1]+1.414)}
+  for(let j=ch-2;j>=0;j--)for(let i=cw-2;i>0;i--){const k=j*cw+i;if(d[k])d[k]=Math.min(d[k],d[k+1]+1,d[k+cw]+1,d[k+cw+1]+1.414,d[k+cw-1]+1.414)}
+  for(let i=0;i<n;i++){const q=1-Math.min(1,d[i]/R);d[i]=Math.sqrt(1-q*q)*R}
+  const t=new Float32Array(n),b=Math.max(1,Math.round(R*.2));
+  for(let k=0;k<2;k++)for(const [from,to,o] of[[d,t,1],[t,d,cw]])for(let i=b*o;i<n-b*o;i++){let q=0;for(let e=-b;e<=b;e++)q+=from[i+e*o];to[i]=q/(2*b+1)}
+  if(ice){const z=WAVY;for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=j*cw+i;d[k]*=.72+.56*z[(j*1.5/dpr*2&511)*512+(i*2/dpr&511)]}}
+  block={text,cw,ch,d,px,R,F,x:Math.round((W/2-wide/2-pad)*dpr),y:Math.round((LY-(ice?47:42)-F*.72-pad)*dpr),out:new ImageData(cw,ch),tmp:document.createElement('canvas'),frost:FROST};
+  block.tmp.width=cw;block.tmp.height=ch;
+}
+function glass(text){
+  if(!ready)return;const at=performance.now();if(!block||block.text!==text)carve(text);else if(at-block.at<10000)return;block.at=at; // 해와 달은 천천히 움직이니 10초에 한 번이면 된다
+  const {cw,ch,d,px,R,x:bx,y:by,out,tmp,frost,F}=block,back=s2.getImageData(bx,by,cw,ch).data,o=out.data,bend=R*(ice?1.5:2.1);
+  const deep=mix3(ice?[84,136,202]:[92,122,172],ice?[146,186,240]:[180,202,242],dark),lit=mix3([255,255,255],[236,244,255],dark);
+  for(let j=1;j<ch-1;j++)for(let i=1;i<cw-1;i++){
+    const k=j*cw+i,al=px[k*4+3];if(!al){o[k*4+3]=0;continue}
+    const nx=(d[k-1]-d[k+1])*.62,ny=(d[k-cw]-d[k+cw])*.62,nz=1/Math.sqrt(1+nx*nx+ny*ny),ux=nx*nz,uy=ny*nz; // 면이 보는 방향
+    const q=(clamp(Math.round(j-uy*bend),0,ch-1)*cw+clamp(Math.round(i-ux*bend),0,cw-1))*4,edge=1-nz,face=-(ux*.5+uy*.86); // face: 위쪽 빛을 마주보는 정도
+    const h=Math.max(0,-ux*.34-uy*.58+nz*.74),spec=h**(ice?34:60)*(ice?.9:1),glow=Math.max(0,-face)**2*(ice?.5:.62);
+    let T=(ice?.30:.17)+dark*(ice?.14:.1)+edge*(ice?.95:1.05)+Math.max(0,face)*.16,w=Math.min(1,spec+glow*mix(.75,.6,dark));
+    if(ice){const f=frost[(j*2/dpr&511)*512+(i*2/dpr&511)],v=clamp((j/dpr-F*.3)/(F*.72),0,1);w=Math.min(1,w+.62*step(.40,.66,f)*(1-v)**1.4+.1*step(.54,.66,f))} // 위쪽은 서리가 껴서 하얗다
+    T=Math.min(.86,T);
+    for(let e=0;e<3;e++)o[k*4+e]=mix(mix(back[q+e],deep[e],T),lit[e],w);
+    o[k*4+3]=al;
+  }
+  tmp.getContext('2d').putImageData(out,0,0);
+  gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,gx.canvas.width,gx.canvas.height);
+  gx.shadowColor=`rgba(${dark>.5?'8,12,28,.5':'92,128,184,.30'})`;gx.shadowBlur=F*.07*dpr;gx.shadowOffsetY=F*.035*dpr;gx.drawImage(tmp,bx,by);gx.shadowColor='transparent';
+}
+document.fonts.load("20px 'Snow Text'",'0').then(()=>{ready=true;drawn=-1e9});
+
 // ── 그리기 ─────────────────────────────
 // 눈더미 세로 한 줄의 파란 그늘: 맨 위는 살짝, 바로 아래는 하얗게, 밑으로 갈수록 파랗게
 function shading(){
@@ -212,15 +262,15 @@ function scene(){
   s2.strokeStyle=rgb(mix3([190,198,212],[112,122,150],dark));s2.lineWidth=1.4;s2.lineCap='round';s2.beginPath();s2.moveTo(L0,LY);s2.lineTo(L1,LY);s2.stroke();
   const v=village.ink;v.globalCompositeOperation='source-over';v.fillStyle=rgb(mix3([112,134,172],[104,120,158],dark));v.fillRect(0,0,W,H);v.globalCompositeOperation='destination-in';v.drawImage(village.shape,0,0,W,H);
   s2.drawImage(v.canvas,0,0,W,H);s2.globalAlpha=step(.3,.8,dark);s2.drawImage(village.lit,0,0,village.lit.width,LY*dpr,0,0,W,LY);s2.globalAlpha=1;
-  document.documentElement.style.setProperty('--ink',lum<.6?'#f3f5fa':'#2b2f38');
   const h=Math.floor(hour+1e-6),m=Math.floor((hour-h)*60+1e-6),tell=`${h%12||12}:${String(m).padStart(2,'0')}`; // 오전인지 오후인지는 해와 달이 알려준다
   if(tell!==told){$('time').textContent=told=tell;$('time').dateTime=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}
+  glass(tell);
 }
 
 function resize(){
   const w=innerWidth,h=innerHeight;if(!w||!h||w===W&&h===H)return;
   const old=surfs;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/(W*H)));
-  for(const c of[sky,cv]){c.width=W*dpr;c.height=H*dpr}
+  block=null;for(const c of[sky,cv,gx.canvas]){c.width=W*dpr;c.height=H*dpr}
   tg=canvas(W,H);tone=tg.canvas;bg2=canvas(W,H);base=bg2.canvas;shade??=shading();bite=grain(.36,.66,.02,.86,tg,1/dpr);
   const R=clamp(Math.min(W,H)*.06,26,48);discs={sun:disc(R,'#ffd98a','#f2a13c'),moon:disc(R*.9,'#fdf9e8','#d9dbe0',true)};
   LY=Math.round(H*.6);const lw=Math.min(660,W-48);L0=(W-lw)/2;L1=(W+lw)/2;surfs=[];
