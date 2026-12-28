@@ -148,8 +148,9 @@ function sweep(ax,ay,bx,by,dt,R){
 const gx=$('glass').getContext('2d');const rnd2=(f,a,b)=>a+(b-a)*f(),LUMP=snow&&noise(512,[[32,32,.45],[16,16,.35],[8,8,.2]]),WAVY=ice&&noise(512,[[64,64,.5],[32,32,.3],[8,16,.2]]),FROST=ice&&noise(512,[[4,4,.22],[8,8,.28],[16,16,.2],[64,64,.3]]);let block,job,ready=false;
 function* carve(text){
   const F=clamp(Math.min(W,H)*.19,84,150),pad=Math.round(F*.3),m=canvas(10,10);m.font=`${F}px 'Snow Text'`;
-  const at=text.indexOf(':'),gap=snow?F*.265:0,left=m.measureText(text.slice(0,at)).width,dots=m.measureText(':').width*(snow?0:1),wide=m.measureText(text).width+gap*2,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
-  const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;for(const [q,X] of[[text.slice(0,at),0],[snow?'':':',left+gap],[text.slice(at+1),left+dots+gap*2]]){x.fillText(q,pad+X,pad+F*.72);x.strokeText(q,pad+X,pad+F*.72)}
+  // 숫자마다 폭이 달라도 칸은 똑같이. 그래야 시각이 바뀌어도 가운데가 움직이지 않는다
+  const wd=q=>m.measureText(q).width,slot=Math.max(...[...'0123456789'].map(wd))*.97,left=slot*2,gap=snow?F*.265:wd(':')/2,wide=slot*4+gap*2,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;[...text].forEach((q,k)=>{if(q===':'&&snow)return;const X=pad+(k===2?left+gap:slot*(k<2?k+.5:k-.5)+(k>2?gap*2:0))-wd(q)/2;x.fillText(q,X,pad+F*.72);x.strokeText(q,X,pad+F*.72)});
   let man=null;
   if(snow){ // 동글동글한 눈뭉치를 이어 붙인 윤곽. 가운데 점 두 개 자리에는 눈사람이 선다
     man={x:pad+left+gap,y:pad+F*.765,F};
