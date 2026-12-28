@@ -10,7 +10,7 @@ body{font-family:'Snow Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;co
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #snow{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 #snow:active{cursor:grabbing}
-time{position:fixed;left:50%;top:calc(60vh - clamp(92px,14vh,124px));transform:translate(-50%,-100%);font-size:clamp(76px,17vmin,136px);font-weight:200;letter-spacing:0;line-height:.9;white-space:nowrap}
+time{position:fixed;left:50%;top:calc(60vh - 32px);transform:translate(-50%,-100%);font-size:clamp(76px,17vmin,136px);font-weight:200;letter-spacing:0;line-height:.9;white-space:nowrap}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <time id="time"></time>
@@ -223,17 +223,17 @@ function resize(){
   for(const c of[sky,cv]){c.width=W*dpr;c.height=H*dpr}
   tg=canvas(W,H);tone=tg.canvas;bg2=canvas(W,H);base=bg2.canvas;shade??=shading();bite=grain(.36,.66,.02,.86,tg,1/dpr);
   const R=clamp(Math.min(W,H)*.06,26,48);discs={sun:disc(R,'#ffd98a','#f2a13c'),moon:disc(R*.9,'#fdf9e8','#d9dbe0',true)};
-  LY=Math.round(H*.6);const lw=Math.min(560,W-64);L0=(W-lw)/2;L1=(W+lw)/2;surfs=[];
-  const u=clamp(lw/480,.8,1.08),vx=L0+lw*.64;
+  LY=Math.round(H*.6);const lw=Math.min(660,W-48);L0=(W-lw)/2;L1=(W+lw)/2;surfs=[];
+  const u=clamp(lw/620,.7,.95),vx=L1-128*u;
   houses=[{x:vx-41*u,w:34*u,h:15*u,r:12*u,win:[.05]},{x:vx+11*u,w:43*u,h:18*u,r:15*u,win:[-.21,.21],chim:.24},{x:vx+61*u,w:31*u,h:14*u,r:11*u,win:[0]}];
-  trees=[[-84,38],[-69,25],[-15.5,43],[89,41],[104,27],[-262,30],[-248,20]].map(([x,h])=>({x:vx+x*u,h:h*u,w:h*u*.62})).filter(o=>o.x>L0+14&&o.x<L1-14);
+  trees=[[-83,21],[-70,33],[-15.5,43],[89,41],[104,27],[(L0-vx)/u+66,30],[(L0-vx)/u+81,20]].map(([x,h])=>({x:vx+x*u,h:h*u,w:h*u*.62})).filter(o=>lw>420||o.x>vx-90*u);
   for(const o of trees)surface(o.x-o.w*.3,o.x+o.w*.3,x=>LY-o.h+Math.abs(x-o.x)*o.h*.40/(o.w*.3),3.4*u,2.6,3,true);
   for(const o of houses){const e=o.w/2+3.5,f=o.w*.10;surface(o.x-e,o.x+e,x=>LY-o.h-o.r+(o.r+1)*Math.max(0,Math.abs(x-o.x)-f)/(e-f),6.5*u,1.5,3.5,true)}
   surface(L0,L1,()=>LY,DEEP,1.1,13);village();
   if(old.length)surfs.forEach((s,k)=>{for(let i=0;i<s.n;i++)s.h[i]=old[k].h[i*old[k].n/s.n|0]}); // 창 크기가 바뀌어도 쌓인 눈은 그대로
   else{const k=opt('snow',HEAP);for(const s of surfs){
     if(s.roof){s.h.fill(4*Math.min(1,k/.4));continue}
-    {const p=[[.0,.42,1.25],[.84,1,1.2],[.46,.86,.42]];for(let i=0;i<s.n;i++){const x=i/(s.n-1);let q=.10+.03*Math.sin(x*19);
+    {const p=[[.0,.46,1.25],[.56,1,.62]];for(let i=0;i<s.n;i++){const x=i/(s.n-1);let q=.10+.03*Math.sin(x*19);
       for(const [a,z,m] of p){const e=Math.abs((x-(a+z)/2)/((z-a)/2));if(e<1)q=Math.max(q,m*(1-e**3.2)**.6*(1+.07*Math.sin(x*21+a*5)))}s.h[i]=q*DEEP*Math.min(1.6,k/.5)}for(let i=0;i<20;i++)relax(s,0,true);continue}}}
   flakes.length=0;const n=clamp(W*H/5200,70,300)*FLAKES;while(flakes.length<n)flakes.push(flake({},true));
   drawn=-1e9;
