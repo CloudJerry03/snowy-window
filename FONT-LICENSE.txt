@@ -1,5 +1,5 @@
-Copyright (c) 2022, SUNN (http://sun.fo/suit),
-with Reserved Font Name SUIT.
+Copyright (c) 2024 PT& (Paperlogy)
+index.html에 든 숫자는 Paperlogy 2 ExtraLight의 숫자를 얇고 둥글게 고친 것입니다.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
