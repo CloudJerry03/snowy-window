@@ -71,6 +71,19 @@ function disc(R,c1,c2,moon){
   return {img:c.canvas,S,R};
 }
 
+// 노을: 분홍과 주황 색연필을 옆으로 눕혀 겹겹이 문지른 하늘
+function dusk(){
+  const x=canvas(W,H),n=Math.round(W*LY/2600);x.lineCap='round';
+  const wash=x.createLinearGradient(0,0,0,H);for(const [y,c] of[[0,'#f7c6dc'],[.28,'#ffb0c4'],[.46,'#ff9f9c'],[.6,'#ffb06a'],[.78,'#ffd0a0'],[1,'#ffe3cf']])wash.addColorStop(y,c);
+  x.fillStyle=wash;x.fillRect(0,0,W,H);
+  const pink=['#ff8fb4','#ff9fbe','#f58fc0','#ffc2d2'],warm=['#ff9a4d','#ffb35c','#ff8a6b','#ffcf87'];
+  for(let k=0;k<n;k++){const y=rnd(-20,H),v=y/LY,cols=Math.random()<clamp(.12+v*.62,.12,.75)?warm:pink,l=rnd(.12,.42)*Math.min(W,900),X=rnd(-l,W),b=Math.sin(X*.006+y*.03)*10; // 위는 분홍, 선에 가까울수록 주황
+    x.strokeStyle=cols[Math.random()*4|0];x.globalAlpha=rnd(.10,.34)*(1-step(.95,1.5,v)*.7);x.lineWidth=rnd(3,15);x.beginPath();x.moveTo(X,y);x.bezierCurveTo(X+l*.3,y+b-6,X+l*.7,y+b+4,X+l,y+rnd(-7,3));x.stroke()}
+  x.globalAlpha=1;x.globalCompositeOperation='destination-out';x.fillStyle=grain(.38,.72,0,.55,x,1/dpr);x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='destination-in';const m=x.createLinearGradient(0,0,0,H);for(const [y,a] of[[0,.55],[.3,.85],[.5,1],[.6,.95],[.72,.45],[.92,0]])m.addColorStop(y,`rgba(0,0,0,${a})`);x.fillStyle=m;x.fillRect(0,0,W,H);
+  return x.canvas;
+}
+
 // ── 눈이 앉는 자리 ─────────────────────
 function surface(x0,x1,f,max,hold,lip,roof){
   const n=Math.round((x1-x0)/CELL)+1,s={x0,n,max,hold,lip,roof,open:true,base:new Float32Array(n),h:new Float32Array(n),v:new Float32Array(n),t:new Float32Array(n),spill:[0,0]};
@@ -294,8 +307,8 @@ function outline(c,s){
 // 눈송이: 큰 것은 여섯 갈래 결정, 작은 것은 동그라미. 한 번 그려 두고 찍어 쓴다
 let inked=null,stamps=[],lumps=[],white,settled=0,stirred=true;
 function stamp(){
-  const key=dark.toFixed(2);if(key===inked)return;inked=key;stirred=true;
-  white=rgb(mix3([244,248,255],[222,231,248],dark));const col=rgb(mix3([126,164,226],[214,226,250],dark)),S=20;
+  const key=dark.toFixed(2)+glow.toFixed(1);if(key===inked)return;inked=key;stirred=true;
+  white=rgb(mix3([244,248,255],[222,231,248],dark));const col=rgb(mix3(mix3([126,164,226],[214,226,250],dark),[255,252,250],Math.min(1,glow*1.8))),S=20;
   stamps=[[[.62,.34]],[[.42,.24],[.72,.26]],[[.56,.30]],0].map((twigs,k)=>{const x=canvas(S,S);x.translate(S/2,S/2);x.scale(S/2-1,S/2-1);x.strokeStyle=x.fillStyle=col;x.lineCap=x.lineJoin='round';
     if(!twigs){x.beginPath();x.arc(0,0,1,0,7);x.fill();return x.canvas}
     x.lineWidth=.165;for(let i=0;i<6;i++){x.save();x.rotate(i*1.0472);x.beginPath();x.moveTo(0,0);x.lineTo(0,k===2?-.72:-.9);for(const [y,l] of twigs){x.moveTo(-l*.8,-y-l*.55);x.lineTo(0,-y);x.lineTo(l*.8,-y-l*.55)}x.stroke();
@@ -357,7 +370,7 @@ function dayPart(now,hour){
   return d<half*2?d/half/4:.5+(d-half*2)/(24-half*2)/2;
 }
 const PAGE=[[0,[255,240,228]],[.05,[253,251,247]],[.12,[253,253,251]],[.4,[253,252,249]],[.47,[254,238,226]],[.5,[250,214,200]],[.525,[150,134,162]],[.56,[52,56,82]],[.62,[29,34,50]],[.92,[29,34,50]],[.97,[92,92,126]],[1,[255,240,228]]];
-let told='',wear;
+let told='',wear,sunset=null,glow=0;
 function scene(){ // 분이 바뀔 때만 하늘과 숫자를 새로 그린다
   const now=new Date(),fixed=opt('time',-1),hour=fixed>=0?fixed%24:now.getHours()+now.getMinutes()/60;
   const h=Math.floor(hour+1e-6),m=Math.floor((hour-h)*60+1e-6),tell=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; // 늘 두 자리, 24시간 표시
@@ -366,6 +379,8 @@ function scene(){ // 분이 바뀔 때만 하늘과 숫자를 새로 그린다
   const c=mix3(PAGE[i][1],PAGE[i+1][1],(t-PAGE[i][0])/(PAGE[i+1][0]-PAGE[i][0])),lum=(c[0]*.3+c[1]*.59+c[2]*.11)/255;dark=1-step(.2,.9,lum);
   const on=t<.5?'sun':hour>=12&&hour<BED?'knit':'sleep';if(on!==wear){wear=on;block=null}                  // 눈사람이 갈아입는 시간
   s2.setTransform(dpr,0,0,dpr,0,0);s2.globalAlpha=1;s2.fillStyle=rgb(c);s2.fillRect(0,0,W,H);
+  glow=Math.max(step(.425,.485,t)*(1-step(.515,.562,t)),.6*(t>.5?step(.965,1,t):1-step(0,.05,t))); // 해넘이에 가장 짙고, 해돋이에는 옅게
+  if(glow>.01){sunset??=dusk();s2.globalAlpha=glow;s2.drawImage(sunset,0,0,W,H);s2.globalAlpha=1}else sunset=null;
   s2.save();s2.beginPath();s2.rect(0,0,W,LY);s2.clip(); // 선이 지평선이다
   for(const [d,s] of[[discs.sun,1],[discs.moon,-1]]){const y=LY+d.R*.6-Math.sin(a)*s*(LY+d.R*.6-H*.15);if(y<LY+d.R*1.1)s2.drawImage(d.img,W/2-Math.cos(a)*s*(L1-L0)*.43-d.S/2,y-d.S/2,d.S,d.S)}
   s2.restore();
@@ -396,7 +411,7 @@ function resize(){
     {const p=[[.0,.46,1.25],[.56,1,.62]];for(let i=0;i<s.n;i++){const x=i/(s.n-1);let q=.10+.03*Math.sin(x*19);
       for(const [a,z,m] of p){const e=Math.abs((x-(a+z)/2)/((z-a)/2));if(e<1)q=Math.max(q,m*(1-e**3.2)**.6*(1+.07*Math.sin(x*21+a*5)))}s.h[i]=q*DEEP*Math.min(1.6,k/.5)}for(let i=0;i<20;i++)relax(s,0,true);continue}}}
   flakes.length=0;const n=clamp(W*H/5200,70,300)*FLAKES;while(flakes.length<n)flakes.push(flake({},true));
-  told='';
+  told='';sunset=null;
 }
 resize();addEventListener('resize',resize);
 
