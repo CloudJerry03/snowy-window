@@ -182,26 +182,26 @@ const man=(()=>{
     for(let k=0;k<7;k++){const a=k*k*1.7+R,o=R*(1.03+.16*Math.abs(Math.sin(k*5.1)));x.fillStyle=rgb(mix3(hi,lo,.25));x.beginPath();x.arc(Math.cos(a)*o,Math.sin(a)*o,.35+.45*Math.abs(Math.sin(k*3.3)),0,7);x.fill()}});
   // 옷도 색연필로: 칠한 다음 아래쪽에 그늘을 주고, 사선으로 문지르고, 종이 결만큼 걷어낸다
   const cloth=(w,h,draw,v=.5)=>part(w,h,x=>{draw(x);x.globalCompositeOperation='source-atop';
-    const g=x.createLinearGradient(-w*.2,-h/2,w*.25,h/2);g.addColorStop(0,'rgba(255,255,255,.20)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(52,62,118,.34)');x.fillStyle=g;x.fillRect(-w,-h,w*2,h*2);
-    for(let d=-w-h;d<w+h;d+=1.15){x.strokeStyle=Math.sin(d*7)>0?'rgba(255,255,255,.17)':'rgba(48,52,96,.13)';x.lineWidth=.55+.35*Math.sin(d*3);x.beginPath();x.moveTo(d-h/2,h/2);x.lineTo(d+h/2,-h/2);x.stroke()}
-    x.fillStyle=`rgba(46,58,104,${.08*dark})`;x.fillRect(-w,-h,w*2,h*2);
+    const g=x.createLinearGradient(-w*.2,-h/2,w*.25,h/2);g.addColorStop(0,'rgba(255,255,255,.20)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(90,60,140,.20)');x.fillStyle=g;x.fillRect(-w,-h,w*2,h*2);
+    for(let d=-w-h;d<w+h;d+=1.15){x.strokeStyle=Math.sin(d*7)>0?'rgba(255,255,255,.17)':'rgba(80,40,110,.08)';x.lineWidth=.55+.35*Math.sin(d*3);x.beginPath();x.moveTo(d-h/2,h/2);x.lineTo(d+h/2,-h/2);x.stroke()}
+    x.fillStyle=`rgba(46,58,104,${.03*dark})`;x.fillRect(-w,-h,w*2,h*2);
     x.globalCompositeOperation='destination-out';x.setTransform(1,0,0,1,0,0);x.fillStyle=grain(.42,.72,0,v,x,.8);x.fillRect(0,0,x.canvas.width,x.canvas.height)});
   const path=(x,col,p,w)=>{const q=new Path2D(p);if(w){x.strokeStyle=col;x.lineWidth=w;x.stroke(q)}else{x.fillStyle=col;x.fill(q)}};
   function make(){
     P={body:ball(18),head:ball(13)};
-    P.face=cloth(30,30,x=>{path(x,'#e2934a','M-.6 .4 L10.4 3.4 L-.2 5.2 Z');path(x,ink,'M-3.6 7 Q-.4 9.4 3 7.4',1);x.globalAlpha=.42;x.fillStyle='#e89a94';for(const X of[-7.2,7.4]){x.beginPath();x.ellipse(X,3.6,2.3,1.6,0,0,7);x.fill()}},.4);
+    P.face=cloth(30,30,x=>{path(x,'#ff8a2b','M-1.6 .6 Q-2.8 3 -1.4 5 L8.8 3.6 Q9.4 3.2 8.8 2.8 Z');path(x,ink,'M-4 6.9 Q-.4 10 3.2 7',1);x.globalAlpha=.6;x.fillStyle='#ff9aa2';for(const X of[-7.2,7.4]){x.beginPath();x.ellipse(X,3.6,2.3,1.6,0,0,7);x.fill()}},.4);
     P.arm=cloth(26,26,x=>path(x,'#80583b','M0 0 L10 -5 M6 -3 L8.4 -7.6 M7.4 -3.8 L11.4 -2.4',1.7),.25);
-    if(wear==='sun'){ // 낮: 나무색 선글라스에 초록 나비넥타이
-      P.specs=cloth(32,16,x=>{path(x,'#5b4334','M-11.8 -3.4 L11.8 -3.4',1.6);for(const e of[-1,1])path(x,'#4a372c',`M${e*1.1} -4 L${e*10.6} -4 Q${e*11.2} 3.6 ${e*6} 3.6 Q${e*1.4} 3.6 ${e*1.1} -4Z`);path(x,'#e8a552','M-9 -.4 L-6.6 -3 M-6.8 .8 L-3.6 -2.8 M2.6 -.4 L5 -3 M4.8 .8 L8 -2.8',1.1)},.18);
-      P.neck=cloth(26,16,x=>{path(x,'#5f9775','M-1 0 L-9.4 -4.8 Q-10.8 0 -9.4 4.8 Z M1 0 L9.4 -4.8 Q10.8 0 9.4 4.8 Z');path(x,'#467a5b','M-2 -2.2 H2 V2.2 H-2Z')});
-      P.front=cloth(10,26,x=>{for(const Y of[-3,4.4]){x.fillStyle='#80583b';x.beginPath();x.arc(0,Y,1.7,0,7);x.fill()}},.2);
-    }else if(wear==='knit'){ // 저녁: 통나무집 색 털모자와 길게 늘어진 목도리, 벙어리장갑
-      P.hat=cloth(36,32,x=>{path(x,'#b9694e','M-12 8 C-12.6 -11 12.6 -11 12 8Z');for(const X of[-7.6,-3.8,0,3.8,7.6])path(x,'#94503b',`M${X*1.15} 6 Q${X*1.1} -2 ${X*.5} -5.6`,.9);path(x,'#ecd9bd','M-11.4 8 Q0 5 11.4 8',5.4);for(let X=-11;X<12;X+=2.7)path(x,'#c9ae8b',`M${X} 6 L${X} 9.6`,.7);x.fillStyle='#ecd9bd';for(let k=0;k<11;k++){x.beginPath();x.arc(Math.cos(k*2.3)*2.7,-8.8+Math.sin(k*2.3)*2.4,1.9,0,7);x.fill()}},.24);
-      P.neck=cloth(40,46,x=>{path(x,'#b9694e','M6.4 -2 Q9.4 6 7 15',7);path(x,'#b9694e','M-11.4 -4 Q0 3.6 11.4 -4',7);path(x,'#ecd9bd','M4.6 5.4 L11 6.4 M4.2 10 L10.8 11 M-6.6 -4.6 L-7.8 1.4 M-1.4 -3 L-1.6 3',1.7);path(x,'#94503b','M4 17 V20 M6.6 17.6 V20.8 M9.4 17.4 V20.4',1.1)},.24);
-      P.mitt=cloth(14,14,x=>{path(x,'#b9694e','M-3 3.6 Q-4.4 -4 .6 -4.4 Q4.6 -4 3.6 3.6Z M2 .6 Q6.4 -2.6 5.4 .8 Q4 2.8 2.6 2.4Z');path(x,'#ecd9bd','M-2.8 4 H3.4',2.2)},.2);
+    if(wear==='sun'){ // 낮: 노란 선글라스에 청록 나비넥타이
+      P.specs=cloth(32,16,x=>{path(x,'#ffb92e','M-11.8 -3.4 L11.8 -3.4',1.6);for(const e of[-1,1])path(x,'#ffc53d',`M${e*.6} -4.6 L${e*11.4} -4.6 Q${e*12} 4.6 ${e*6} 4.6 Q${e*.6} 4.6 ${e*.6} -4.6Z`),path(x,'#34435f',`M${e*2} -3.2 L${e*10} -3.2 Q${e*10.4} 3.1 ${e*6} 3.1 Q${e*2} 3.1 ${e*2} -3.2Z`);path(x,'#a9dcff','M-9 -.4 L-6.6 -3 M-6.8 .8 L-3.6 -2.8 M2.6 -.4 L5 -3 M4.8 .8 L8 -2.8',1.1)},.1);
+      P.neck=cloth(26,16,x=>{path(x,'#1fc3b0','M-1 0 L-9.4 -4.8 Q-10.8 0 -9.4 4.8 Z M1 0 L9.4 -4.8 Q10.8 0 9.4 4.8 Z');path(x,'#12a392','M-2 -2.2 H2 V2.2 H-2Z')});
+      P.front=cloth(10,26,x=>{for(const Y of[-3,4.4]){x.fillStyle='#ff7a59';x.beginPath();x.arc(0,Y,1.7,0,7);x.fill()}},.12);
+    }else if(wear==='knit'){ // 저녁: 새빨간 털모자와 길게 늘어진 목도리, 벙어리장갑
+      P.hat=cloth(36,32,x=>{path(x,'#fb4b57','M-12 8 C-12.6 -11 12.6 -11 12 8Z');for(const X of[-7.6,-3.8,0,3.8,7.6])path(x,'#d92f42',`M${X*1.15} 6 Q${X*1.1} -2 ${X*.5} -5.6`,.9);path(x,'#fff8ec','M-11.4 8 Q0 5 11.4 8',5.4);for(let X=-11;X<12;X+=2.7)path(x,'#f3d9c4',`M${X} 6 L${X} 9.6`,.7);x.fillStyle='#fff8ec';for(let k=0;k<11;k++){x.beginPath();x.arc(Math.cos(k*2.3)*2.7,-8.8+Math.sin(k*2.3)*2.4,1.9,0,7);x.fill()}},.13);
+      P.neck=cloth(40,46,x=>{path(x,'#fb4b57','M6.4 -2 Q9.4 6 7 15',7);path(x,'#fb4b57','M-11.4 -4 Q0 3.6 11.4 -4',7);path(x,'#fff8ec','M4.6 5.4 L11 6.4 M4.2 10 L10.8 11 M-6.6 -4.6 L-7.8 1.4 M-1.4 -3 L-1.6 3',1.7);path(x,'#d92f42','M4 17 V20 M6.6 17.6 V20.8 M9.4 17.4 V20.4',1.1)},.13);
+      P.mitt=cloth(14,14,x=>{path(x,'#fb4b57','M-3 3.6 Q-4.4 -4 .6 -4.4 Q4.6 -4 3.6 3.6Z M2 .6 Q6.4 -2.6 5.4 .8 Q4 2.8 2.6 2.4Z');path(x,'#fff8ec','M-2.8 4 H3.4',2.2)},.12);
     }else{ // 밤: 길게 처진 잠옷 모자를 쓰고 조각 이불을 두른다
-      P.hat=cloth(52,44,x=>{path(x,'#6f7fb4','M-12 6 C-11 -9 -2 -17 7 -14.6 C17 -12 20.6 -2 19.6 9 C17.4 3 13.6 -2.6 9 -3 C11 0 12 3 12 6Z');path(x,'#ead9a6','M-6 -2 L-5.9 -2 M0 -9.4 L.1 -9.4 M3.4 -1.6 L3.5 -1.6 M9.6 -9 L9.7 -9 M16 -1.6 L16.1 -1.6',2.3);path(x,'#dcdff0','M-11.4 6 Q0 3 11.4 6',5);x.fillStyle='#ead9a6';for(let k=0;k<9;k++){x.beginPath();x.arc(19.4+Math.cos(k*2.3)*1.9,11.4+Math.sin(k*2.3)*1.9,1.6,0,7);x.fill()}},.24);
-      P.front=cloth(48,40,x=>{const q='M-13.6 -13 Q0 -5.6 13.6 -13 Q21.6 0 19.4 15 Q10 18.6 0 16.6 Q-10 18.6 -19.4 15 Q-21.6 0 -13.6 -13Z';path(x,'#8b83ae',q);x.save();x.clip(new Path2D(q));const C=['#a49bc4','#6f7fb4','#d8c58f','#8fa9c9'];for(let a=-3;a<4;a++)for(let b=-2;b<3;b++){x.fillStyle=C[(a*3+b*5+40)%4];x.fillRect(a*7.4-3.5,b*7.4-3.2,6.8,6.8)}path(x,'#e4dff0','M-20 13.4 Q-10 16.8 0 14.8 Q10 16.8 20 13.4',2.4);x.restore();path(x,'#e4dff0','M-13.4 -13 Q0 -5.8 13.4 -13',3)},.24);
+      P.hat=cloth(52,44,x=>{path(x,'#4ba6ff','M-12 6 C-11 -9 -2 -17 7 -14.6 C17 -12 20.6 -2 19.6 9 C17.4 3 13.6 -2.6 9 -3 C11 0 12 3 12 6Z');path(x,'#ffe066','M-6 -2 L-5.9 -2 M0 -9.4 L.1 -9.4 M3.4 -1.6 L3.5 -1.6 M9.6 -9 L9.7 -9 M16 -1.6 L16.1 -1.6',2.3);path(x,'#ffffff','M-11.4 6 Q0 3 11.4 6',5);x.fillStyle='#ffe066';for(let k=0;k<9;k++){x.beginPath();x.arc(19.4+Math.cos(k*2.3)*1.9,11.4+Math.sin(k*2.3)*1.9,1.6,0,7);x.fill()}},.13);
+      P.front=cloth(48,40,x=>{const q='M-13.6 -13 Q0 -5.6 13.6 -13 Q21.6 0 19.4 15 Q10 18.6 0 16.6 Q-10 18.6 -19.4 15 Q-21.6 0 -13.6 -13Z';path(x,'#ffa9cb',q);x.save();x.clip(new Path2D(q));const C=['#ff9ec4','#7cc4ff','#ffe066','#8ce3c4'];for(let a=-3;a<4;a++)for(let b=-2;b<3;b++){x.fillStyle=C[(a*3+b*5+40)%4];x.fillRect(a*7.4-3.5,b*7.4-3.2,6.8,6.8)}path(x,'#ffffff','M-20 13.4 Q-10 16.8 0 14.8 Q10 16.8 20 13.4',2.4);x.restore();path(x,'#ffffff','M-13.4 -13 Q0 -5.8 13.4 -13',3)},.13);
     }
   }
   const go=(n,dur)=>act={n,t:time,dur};
@@ -223,10 +223,10 @@ const man=(()=>{
       c.translate(tx,-up);c.scale(1+sq*.7,1-sq);
       if(!nap)for(const e of[-1,1]){c.save();c.translate(e*15,-20);c.scale(e,1);c.rotate(-(arm*(e>0||hop>=0?1:.25)));put(P.arm);if(P.mitt){c.translate(9.4,-4.4);c.rotate(.7);put(P.mitt)}c.restore()}
       sh(7,.42);put(P.body,0,-17);c.shadowColor='transparent';if(P.front)put(P.front,0,nap?-15:-13);
-      c.save();c.translate(0,-30);c.rotate(tilt);c.translate(0,-10.5+(nap?br*.5:0));
+      c.save();c.translate(0,-30);c.rotate(tilt);c.translate(0,-11+(nap?br*.5:0));c.scale(1.14,1.14);
       sh(3,.35);put(P.head);c.shadowColor='transparent';put(P.face);
       c.strokeStyle=c.fillStyle=ink;c.lineWidth=1.3;c.lineCap='round';
-      const blink=time%4.3<.13,shut=nap?wake<.3:blink;for(const X of[-4.7,4.7]){c.beginPath();if(shut){c.arc(X,-2.6,2.1,.35,2.8);c.stroke()}else{c.arc(X,-1.6-(nap?.4:0),nap?1.9:1.6,0,7);c.fill()}}
+      const blink=time%4.3<.13,shut=nap?wake<.3:blink;for(const X of[-4.7,4.7]){c.beginPath();if(shut){c.arc(X,-2.6,2.1,.35,2.8);c.stroke()}else{c.ellipse(X,-1.5,1.75,2.15,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(X+.6,-2.3,.65,0,7);c.fill();c.fillStyle=ink}}
       if(P.specs)put(P.specs,0,-1.6+peek*5.4);if(P.hat)put(P.hat,0,nap?-12.6:-14.4);
       c.restore();if(P.neck)put(P.neck,0,wear==='knit'?-22:-27.4);
       if(nap&&!wake)for(let k=0;k<2;k++){const q=(time*.22+k*.5)%1,X=20+q*9+Math.sin(q*7)*2,Y=-54-q*28,z=1.8+q*2;c.globalAlpha=Math.sin(q*3.1416)*.8;c.strokeStyle='#c9d3ee';c.lineWidth=1.1;c.beginPath();c.moveTo(X-z,Y-z);c.lineTo(X+z,Y-z);c.lineTo(X-z,Y+z);c.lineTo(X+z,Y+z);c.stroke();c.globalAlpha=1}
