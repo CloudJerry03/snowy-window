@@ -24,7 +24,7 @@ const PUFF=2;            // 눈송이 하나가 쌓이는 양 (1이면 보이는
 const DEEP=13;           // 선 위에 쌓이는 가장 두꺼운 높이(px)
 const BRUSH=22;          // 쓸리는 굵기(px)
 const HEAP=.4;           // 시작할 때 쌓여 있는 눈. 0=없음 1=가득
-const LOOK='ice';        // 숫자의 재질. 'ice'=얼음 'glass'=유리
+const LOOK='snow';       // 숫자의 재질. 'snow'=뭉친 눈 'ice'=얼음 'glass'=유리
 const LAT=37.5,NOON=12.5;// 해 뜨고 지는 시각을 계산할 위도와, 해가 가장 높은 시각 (서울)
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.4:1; // 움직임 줄이기 설정이면 천천히
@@ -134,13 +134,22 @@ function sweep(ax,ay,bx,by,dt,R){
   }
 }
 
-// ── 숫자: 유리나 얼음 덩어리 ───────────────
+// ── 숫자: 뭉친 눈, 얼음, 유리 덩어리 ───────────────
 // 글자 모양에서 두께를 계산하고, 그 볼록한 면으로 뒤의 하늘·해·달을 휘어 보이게 한다
-const look=ask.get('look')||LOOK,ice=look==='ice',gx=$('glass').getContext('2d');const WAVY=ice&&noise(512,[[64,64,.5],[32,32,.3],[8,16,.2]]),FROST=ice&&noise(512,[[4,4,.22],[8,8,.28],[16,16,.2],[64,64,.3]]);let block,ready=false;
+const look=ask.get('look')||LOOK,ice=look==='ice',snow=look==='snow',gx=$('glass').getContext('2d');const LUMP=snow&&noise(512,[[32,32,.45],[16,16,.35],[8,8,.2]]),WAVY=ice&&noise(512,[[64,64,.5],[32,32,.3],[8,16,.2]]),FROST=ice&&noise(512,[[4,4,.22],[8,8,.28],[16,16,.2],[64,64,.3]]);let block,ready=false;
 function carve(text){
   const F=clamp(Math.min(W,H)*.19,84,150),pad=Math.round(F*.3),m=canvas(10,10);m.font=`${F}px 'Snow Text'`;
-  const wide=m.measureText(text).width,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
-  const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;x.fillText(text,pad,pad+F*.72);x.strokeText(text,pad,pad+F*.72);
+  const at=text.indexOf(':'),gap=snow?F*.055:0,left=m.measureText(text.slice(0,at)).width,dots=m.measureText(':').width,wide=m.measureText(text).width+gap*2,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;for(const [q,X] of[[text.slice(0,at),0],[snow?'':':',left+gap],[text.slice(at+1),left+dots+gap*2]]){x.fillText(q,pad+X,pad+F*.72);x.strokeText(q,pad+X,pad+F*.72)}
+  let man=null;
+  if(snow){ // 가운데 점 두 개는 눈사람. 손으로 뭉친 것처럼 윤곽도 울퉁불퉁하게
+    const X=pad+left+gap+dots/2,Y=pad+F*.40;man={x:X,y:Y,F};
+    for(const [y,q] of[[-.125,.098],[.075,.13]]){x.beginPath();x.arc(X,Y+y*F,q*F,0,7);x.fill()}
+    const im=x.getImageData(0,0,cw,ch),A=im.data,n=cw*ch,b=Math.max(1,Math.round(F*.014*dpr));let f=new Float32Array(n),t=new Float32Array(n);for(let i=0;i<n;i++)f[i]=A[i*4+3]/255;
+    for(let k=0;k<2;k++)for(const o of[1,cw]){for(let i=b*o;i<n-b*o;i++){let q=0;for(let e=-b;e<=b;e++)q+=f[i+e*o];t[i]=q/(2*b+1)}[f,t]=[t,f]}
+    for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=j*cw+i;A[k*4+3]=f[k]<.05?0:255*step(.38,.56,f[k]+(LUMP[(j*1.6/dpr&511)*512+(i*1.6/dpr&511)]-.5)*.75)}
+    x.putImageData(im,0,0);
+  }
   const px=x.getImageData(0,0,cw,ch).data,n=cw*ch,d=new Float32Array(n),R=F*.068*dpr; // 가장자리까지의 거리 → 볼록한 두께
   for(let i=0;i<n;i++)d[i]=px[i*4+3]>127?1e4:0;
   for(let j=1;j<ch;j++)for(let i=1;i<cw-1;i++){const k=j*cw+i;if(d[k])d[k]=Math.min(d[k],d[k-1]+1,d[k-cw]+1,d[k-cw-1]+1.414,d[k-cw+1]+1.414)}
@@ -149,15 +158,29 @@ function carve(text){
   const t=new Float32Array(n),b=Math.max(1,Math.round(R*.2));
   for(let k=0;k<2;k++)for(const [from,to,o] of[[d,t,1],[t,d,cw]])for(let i=b*o;i<n-b*o;i++){let q=0;for(let e=-b;e<=b;e++)q+=from[i+e*o];to[i]=q/(2*b+1)}
   if(ice){const z=WAVY;for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=j*cw+i;d[k]*=.72+.56*z[(j*1.5/dpr*2&511)*512+(i*2/dpr&511)]}}
-  block={text,cw,ch,d,px,R,F,x:Math.round((W/2-wide/2-pad)*dpr),y:Math.round((LY-49-F*.72-pad)*dpr),out:new ImageData(cw,ch),tmp:document.createElement('canvas'),frost:FROST};
+  if(snow)for(let j=0;j<ch;j++)for(let i=0;i<cw;i++)d[j*cw+i]*=.8+.4*LUMP[(j*1.2/dpr&511)*512+(i*1.2/dpr&511)];
+  block={text,man,cw,ch,d,px,R,F,x:Math.round((W/2-wide/2-pad)*dpr),y:Math.round((LY-49-F*.72-pad)*dpr),out:new ImageData(cw,ch),tmp:document.createElement('canvas'),frost:FROST};
   block.tmp.width=cw;block.tmp.height=ch;
+}
+function dress(c,{x,y,F}){ // 눈사람의 눈, 당근 코, 단추, 목도리
+  c.save();c.scale(dpr,dpr);c.translate(x,y);c.scale(F/100,F/100);c.lineCap='round';
+  const dot=(X,Y,q)=>{c.beginPath();c.arc(X,Y,q,0,7);c.fill()};
+  c.fillStyle='#3a3f4c';dot(-3.6,-15.5,1.25);dot(3.6,-15.5,1.25);dot(0,8,1.3);dot(0,13.5,1.3);
+  c.fillStyle='#ee8f45';c.beginPath();c.moveTo(-.6,-13.4);c.lineTo(7.4,-10.6);c.lineTo(-.4,-10.2);c.closePath();c.fill();
+  c.strokeStyle='#d9695f';c.lineWidth=4;c.beginPath();c.moveTo(-7.4,-5);c.quadraticCurveTo(0,-1.6,7.4,-5);c.stroke();c.beginPath();c.moveTo(-4.6,-3);c.lineTo(-6,5);c.stroke();
+  c.restore();
 }
 function glass(text){
   if(!ready)return;const at=performance.now();if(!block||block.text!==text)carve(text);else if(at-block.at<10000)return;block.at=at; // 해와 달은 천천히 움직이니 10초에 한 번이면 된다
   const {cw,ch,d,px,R,x:bx,y:by,out,tmp,frost,F}=block,back=s2.getImageData(bx,by,cw,ch).data,o=out.data,bend=R*(ice?1.5:2.1);
+  const hi=mix3([253,254,255],[232,239,252],dark),lo=mix3([116,156,218],[104,128,186],dark);
   const deep=mix3(ice?[84,136,202]:[92,122,172],ice?[146,186,240]:[180,202,242],dark),lit=mix3([255,255,255],[236,244,255],dark);
   for(let j=1;j<ch-1;j++)for(let i=1;i<cw-1;i++){
     const k=j*cw+i,al=px[k*4+3];if(!al){o[k*4+3]=0;continue}
+    if(snow){ // 빛이 통하지 않는 보송한 눈. 아래로 갈수록 파란 그늘을 색연필 결로
+      const nx=(d[k-1]-d[k+1])*.5,ny=(d[k-cw]-d[k+cw])*.5,nz=1/Math.sqrt(1+nx*nx+ny*ny),l=clamp((-nx*.38-ny*.72+.62)*nz,0,1),g=GRAIN[(j*1.5/dpr&255)*256+(i*1.5/dpr&255)];
+      const T=clamp((1-step(.02,.66,l))*.74+step(.12,.5,1-nz)*mix(.42,.1,dark)+.05,0,1)*mix(1.12,.55,step(.38,.66,g));
+      for(let e=0;e<3;e++)o[k*4+e]=mix(hi[e],lo[e],Math.min(1,T));o[k*4+3]=al;continue}
     const nx=(d[k-1]-d[k+1])*.62,ny=(d[k-cw]-d[k+cw])*.62,nz=1/Math.sqrt(1+nx*nx+ny*ny),ux=nx*nz,uy=ny*nz; // 면이 보는 방향
     const q=(clamp(Math.round(j-uy*bend),0,ch-1)*cw+clamp(Math.round(i-ux*bend),0,cw-1))*4,edge=1-nz,face=-(ux*.5+uy*.86); // face: 위쪽 빛을 마주보는 정도
     const h=Math.max(0,-ux*.34-uy*.58+nz*.74),spec=h**(ice?34:60)*(ice?.9:1),glow=Math.max(0,-face)**2*(ice?.5:.62);
@@ -167,7 +190,7 @@ function glass(text){
     for(let e=0;e<3;e++)o[k*4+e]=mix(mix(back[q+e],deep[e],T),lit[e],w);
     o[k*4+3]=al;
   }
-  tmp.getContext('2d').putImageData(out,0,0);
+  tmp.getContext('2d').putImageData(out,0,0);if(block.man)dress(tmp.getContext('2d'),block.man);
   gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,gx.canvas.width,gx.canvas.height);
   gx.shadowColor=`rgba(${dark>.5?'8,12,28,.5':'92,128,184,.30'})`;gx.shadowBlur=F*.07*dpr;gx.shadowOffsetY=F*.035*dpr;gx.drawImage(tmp,bx,by);gx.shadowColor='transparent';
 }
