@@ -1,5 +1,5 @@
 Copyright © 2024 PT& (Freesentation)
-index.html에 든 숫자는 Freesentation 5 Medium에서 숫자만 뽑은 것입니다.
+index.html에 든 숫자는 Freesentation 2 ExtraLight의 숫자를 굵고 둥글게 고친 것입니다.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -4,7 +4,7 @@
 <meta name="description" content="지금 시각에 맞춰 해와 달이 뜨고, 작은 마을에 눈이 쌓입니다. 문지르면 쓸려 떨어집니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:'Snow Text';src:url(data:font/woff2;base64,d09GMgABAAAAAAPMAA0AAAAABqgAAAN9AAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAGYAA8CodYhkMBNgIkAzQLHAAEIAUGByAXJBgeGxQFUZQOxmSAj8O42XpSeYoBVRxhTINN8HzK/Xdu8pjkC1iC0xvddlDnfmcrEZWQ4fXy00leAR+fwiYlclfZw8SpUyf7WxPh83/v9N0/B37TD5ThGAPXxihKCzQLOJA1qfOONy0jz7ZlRiLsseRWp/rZDxDAkE0u0r1n/+FECAB4DwAEdEi+EgS1SaUD/XBdJtIongBE4OSIfqMGcox62urDPtP/tzJveI6KV2eH+SiY0MNkNILtAOUIjQqKNrTtKF4vi/66f1ArESOUmUACSD3IPiAecLiGQtCUsri2ld7HxoQzq20gNyfWss7J+9zLW2bTHZGVd+3m23Dnjtl0C1bY8bsi84bLKBsww8bdvSsrL6OGGtCxFbeGD4/Bvb1zuZHvfRv583rVsituB8JpjdhpTmZZZTGYYPpoOw83/GKYj18ZafeuiU1HylPHPbSbc4UbbN7OMbsKVm7dvszfdysbO89JDLNfDu/K9zuKQh2R8/EH3CTv9P3v1MuYxN16KisauXbndUL17p0r7Efnyd2Ddnw/K/aZsQPy++lw3WxFRePcauVq/VRlZd3UamXmT1LEMHRR49iHYZo8/z2NUSpxUMpcLwm4linLjxpy/om+CiKoOCGW1oHw/BKVVFBXnKoWOgC9e7dAfAA3JTAK8BaqOKLURURk5Ifi/PriXD9FWhG2U2YoiUpfGERQUYAmA+hUAgMRzxAShwUsYiplhQ0DX3OfTRPzV+Xoxfvia16fJTnaHdqzeTXdleV1vVVya4FRdloHB1WIT43mpHTa59FGpI1rLnV2P4+RiW8Z4EIq8hEvFsWGdnDjc21rtaEpfqFiVFpfUWiUprPF4Kok/VsxZDMkjs6CATGKTy5Up1tnj/i+0X2Brz3qzMJAQgoD1ZlIg+Ti/xFJYXJDsV7fUCyHKZIMm3GmprwXs+ERiKgUmISHY6KwMpckACIlLRA4hAQOEJn4paO7e/R8kpn1JD3tUVbmozQCZVg6y2vC+INsIQKsYz0/VD8EUFCzreP1pLj23yJavwN4cWfBY0y9MMff8L7hX/okEEYBIPBj5yLxDPJwDoKLx+Sqq1IaN5aiCA1IRDOaUoXn327kLz1lEesQIEbqyWMwQQRFLmEIAGg0ACG8JH4uNbhbEo98/e8gsNV/+DMyZ5Ce0u/0YUadR7zYXk/eBJDvrKF7yVQA) format('woff2');font-weight:100 900}
+@font-face{font-family:'Snow Text';src:url(data:font/woff2;base64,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) format('woff2');font-weight:100 900}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#fdfdfb}
 body{font-family:'Snow Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#22252b}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -146,7 +146,7 @@ function carve(text){
     const a=x.getImageData(0,0,cw,ch).data,on=(i,j)=>j<ch&&a[(j*cw+i)*4+3]>128;
     let next=0;for(let i=0;i<cw;i++){if(i<next)continue;let hung=false;
       for(let j=1;j<ch;j++)if(on(i,j-1)&&!on(i,j)){let gap=0;while(j+gap<ch&&!on(i,j+gap))gap++;const low=j+gap>=ch;
-        const k0=rand(),len=F*(low?.05+.15*k0**2:.03+.09*k0**2),q=F*(.013+.013*k0),X=i/dpr,Y=j/dpr-F*.02,e=q*2.1*dpr,up=j-F*.035*dpr|0;if(!low&&gap/dpr<len*1.8||!on(i-e|0,up)||!on(i+e|0,up))continue;
+        const k0=rand(),over=W/2-wide/2-pad+i/dpr>L1-245*clamp((L1-L0)/620,.7,.95),len=F*(low?(over?.03+.06*k0:.05+.15*k0**2):.03+.09*k0**2),q=F*(.013+.013*k0),X=i/dpr,Y=j/dpr-F*.02,e=Math.ceil(q*2.1*dpr),up=j-F*.035*dpr|0;if(!low&&gap/dpr<len*1.8)continue;let held=true;for(let o=-e;o<=e;o++)held&&=on(i+o|0,up);if(!held)continue; // 뿌리가 붙을 자리가 있어야 한다
         x.beginPath();for(const e of[-1,1])for(let k=0;k<=14;k++){const v=e<0?k/14:1-k/14;x.lineTo(X+e*q*((1-v)**.75+1.3*Math.exp(-v*9)*(1-v)),Y+v*(len+F*.02))}x.fill();hung=true}
       next=i+(hung?F*(.06+.075*rand()):F*.015)*dpr}
   }
@@ -158,7 +158,7 @@ function carve(text){
   const t=new Float32Array(n),b=Math.max(1,Math.round(R*.2));
   for(let k=0;k<2;k++)for(const [from,to,o] of[[d,t,1],[t,d,cw]])for(let i=b*o;i<n-b*o;i++){let q=0;for(let e=-b;e<=b;e++)q+=from[i+e*o];to[i]=q/(2*b+1)}
   if(ice){const z=WAVY;for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=j*cw+i;d[k]*=.72+.56*z[(j*1.5/dpr*2&511)*512+(i*2/dpr&511)]}}
-  block={text,cw,ch,d,px,R,F,x:Math.round((W/2-wide/2-pad)*dpr),y:Math.round((LY-(ice?47:42)-F*.72-pad)*dpr),out:new ImageData(cw,ch),tmp:document.createElement('canvas'),frost:FROST};
+  block={text,cw,ch,d,px,R,F,x:Math.round((W/2-wide/2-pad)*dpr),y:Math.round((LY-(ice?51:46)-F*.72-pad)*dpr),out:new ImageData(cw,ch),tmp:document.createElement('canvas'),frost:FROST};
   block.tmp.width=cw;block.tmp.height=ch;
 }
 function glass(text){
@@ -220,27 +220,33 @@ function render(){
   g.drawImage(base,0,0,W,H);g.globalAlpha=mix(.92,.8,dark);g.drawImage(tone,0,0,W,H);g.globalAlpha=1;
 }
 
-// 낮은 오두막과 나무: 한 가지 색으로 칠한 모양. 밤에는 창에 불이 켜진다
+// 통나무집과 나무. 낮에는 색이 보이고, 밤에는 한 가지 색 그림자에 창불만 켜진다
 function village(){
-  const c=canvas(W,H),n=canvas(W,H),d=canvas(W,H);c.lineJoin='round';c.fillStyle=c.strokeStyle=d.fillStyle='#000';
-  const soft=(q,p)=>{c.lineWidth=q*2;c.beginPath();p.forEach(a=>c.lineTo(...a));c.closePath();c.fill();c.stroke()}; // 모서리를 둥글린 도형
-  for(const {x,h,w} of trees){
-    c.fillRect(x-h*.035,LY-h*.2,h*.07,h*.2);
-    for(let k=0;k<3;k++){const t=LY-h+h*.2*k,b=LY-h*.62+h*.235*k,q=w/2*(.56+.22*k);soft(1.2,[[x,t+1.2],[x+q-1.2,b-1.2],[x-q+1.2,b-1.2]])}
+  const day=canvas(W,H),c=canvas(W,H),n=canvas(W,H),d=canvas(W,H);
+  const soft=(x,q,col,p)=>{x.fillStyle=x.strokeStyle=col;x.lineJoin='round';x.lineWidth=q*2;x.beginPath();p.forEach(a=>x.lineTo(...a));x.closePath();x.fill();x.stroke()}; // 모서리를 둥글린 도형
+  const box=(x,col,X,Y,w,h)=>{x.fillStyle=col;x.fillRect(X,Y,w,h)};
+  for(const x of[day,c]){const o=x===day,ink=v=>o?v:'#000';
+    for(const {x:X,h,w} of trees){
+      box(x,ink('#8a6143'),X-h*.04,LY-h*.2,h*.08,h*.2);
+      for(let k=2;k>=0;k--){const t=LY-h+h*.2*k,b=LY-h*.62+h*.235*k,q=w/2*(.56+.22*k);soft(x,1.2,ink(['#7fae8c','#6a9c7c','#568a6d'][k]),[[X,t+1.2],[X+q-1.2,b-1.2],[X-q+1.2,b-1.2]])}
+    }
+    for(const {x:X,w,h,r,chim} of houses){
+      const e=w/2+3.5,m=4,q=h/m; // 통나무를 네 줄로 쌓는다
+      if(chim)box(x,ink('#a08f88'),X+chim*w-2.8,LY-h-r*1.12,5.6,r);
+      soft(x,1.6,ink('#c08a5a'),[[X-w*.42,LY-h+1],[X-w*.05,LY-h-r+4],[X+w*.05,LY-h-r+4],[X+w*.42,LY-h+1]]); // 박공
+      for(let k=0;k<m;k++){const Y=LY-h+q*(k+.5);
+        x.lineCap='round';for(const [col,g,y] of[['#8d5c38',q,0],['#bd8453',q*.74,-q*.07],['#d9a878',q*.2,-q*.2]]){x.strokeStyle=ink(col);x.lineWidth=g;x.beginPath();x.moveTo(X-w/2+.4,Y+y);x.lineTo(X+w/2-.4,Y+y);x.stroke()}
+        for(const a of[-1,1]){x.fillStyle=ink('#8d5c38');x.beginPath();x.arc(X+a*w*.47,Y,q*.52,0,7);x.fill();x.fillStyle=ink('#e6c094');x.beginPath();x.arc(X+a*w*.47,Y,q*.32,0,7);x.fill()}} // 통나무 끝의 나이테
+      x.strokeStyle=ink('#80502f');x.lineWidth=3.2;x.lineJoin='round';x.beginPath();x.moveTo(X-e+1.6,LY-h+.4);x.lineTo(X-w*.10,LY-h-r+1.6);x.lineTo(X+w*.10,LY-h-r+1.6);x.lineTo(X+e-1.6,LY-h+.4);x.stroke();
+    }
   }
-  for(const {x,w,h,r,chim} of houses){
-    const e=w/2+3.5;
-    if(chim)c.fillRect(x+chim*w-2.6,LY-h-r*1.12,5.2,r);
-    c.fillRect(x-w/2,LY-h-1,w,h+1);
-    soft(1.6,[[x-e+1.6,LY-h+.4],[x-w*.10,LY-h-r+1.6],[x+w*.10,LY-h-r+1.6],[x+e-1.6,LY-h+.4]]);
+  for(const {x,w,h,win,door} of houses){
+    const q=h*.155,z=h*.17,D=x+door*w;box(day,'#6d4429',D-z,LY-h*.72,z*2,h*.72);box(day,'#f0cf8e',D+z*.35,LY-h*.36,1.3,1.3);
+    for(const dx of win){const X=x+dx*w,Y=LY-h*.62;box(day,'#6d4429',X-q-1.3,Y-q-1.3,q*2+2.6,q*2+2.6);box(day,'#fdf0c9',X-q,Y-q,q*2,q*2);box(day,'#6d4429',X-.4,Y-q,.8,q*2);
+      const g=n.createRadialGradient(X,Y,1,X,Y,h*1.4);g.addColorStop(0,'rgba(255,200,104,.5)');g.addColorStop(1,'rgba(255,200,104,0)');n.fillStyle=g;n.fillRect(X-h*2,Y-h*2,h*4,h*4);box(n,'#ffdc8c',X-q,Y-q,q*2,q*2)}
   }
-  c.globalCompositeOperation='destination-out';
-  for(const {x,w,h,win} of houses){
-    const q=h*.155;for(const dx of win){const X=x+dx*w,Y=LY-h*.66;c.fillRect(X-q,Y-q,q*2,q*2); // 창은 종이 색으로 비워 둔다
-      const g=n.createRadialGradient(X,Y,1,X,Y,h*1.5);g.addColorStop(0,'rgba(255,200,104,.5)');g.addColorStop(1,'rgba(255,200,104,0)');n.fillStyle=g;n.fillRect(X-h*2,Y-h*2,h*4,h*4);n.fillStyle='#ffdc8c';n.fillRect(X-q,Y-q,q*2,q*2)}
-  }
-  c.fillStyle=grain(.40,.72,0,.42,c,1/dpr);c.fillRect(0,0,W,H);
-  village.shape=c.canvas;village.lit=n.canvas;village.ink=d;
+  for(const [x,v] of[[day,.24],[c,.42]]){x.globalCompositeOperation='destination-out';x.fillStyle=grain(.40,.72,0,v,x,1/dpr);x.fillRect(0,0,W,H)}
+  village.day=day.canvas;village.shape=c.canvas;village.lit=n.canvas;village.ink=d;
 }
 
 // 지금 시각 → 하루 중 위치. 0=해돋이 .25=해가 가장 높을 때 .5=해넘이 .75=한밤
@@ -261,7 +267,7 @@ function scene(){
   s2.restore();
   s2.strokeStyle=rgb(mix3([190,198,212],[112,122,150],dark));s2.lineWidth=1.4;s2.lineCap='round';s2.beginPath();s2.moveTo(L0,LY);s2.lineTo(L1,LY);s2.stroke();
   const v=village.ink;v.globalCompositeOperation='source-over';v.fillStyle=rgb(mix3([112,134,172],[104,120,158],dark));v.fillRect(0,0,W,H);v.globalCompositeOperation='destination-in';v.drawImage(village.shape,0,0,W,H);
-  s2.drawImage(v.canvas,0,0,W,H);s2.globalAlpha=step(.3,.8,dark);s2.drawImage(village.lit,0,0,village.lit.width,LY*dpr,0,0,W,LY);s2.globalAlpha=1;
+  const eve=step(.12,.6,dark);if(eve<1)s2.drawImage(village.day,0,0,W,H);s2.globalAlpha=eve;s2.drawImage(v.canvas,0,0,W,H);s2.globalAlpha=step(.3,.8,dark);s2.drawImage(village.lit,0,0,village.lit.width,LY*dpr,0,0,W,LY);s2.globalAlpha=1;
   const h=Math.floor(hour+1e-6),m=Math.floor((hour-h)*60+1e-6),tell=`${h%12||12}:${String(m).padStart(2,'0')}`; // 오전인지 오후인지는 해와 달이 알려준다
   if(tell!==told){$('time').textContent=told=tell;$('time').dateTime=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}
   glass(tell);
@@ -274,13 +280,13 @@ function resize(){
   tg=canvas(W,H);tone=tg.canvas;bg2=canvas(W,H);base=bg2.canvas;shade??=shading();bite=grain(.36,.66,.02,.86,tg,1/dpr);
   const R=clamp(Math.min(W,H)*.06,26,48);discs={sun:disc(R,'#ffd98a','#f2a13c'),moon:disc(R*.9,'#fdf9e8','#d9dbe0',true)};
   LY=Math.round(H*.6);const lw=Math.min(660,W-48);L0=(W-lw)/2;L1=(W+lw)/2;surfs=[];
-  const u=clamp(lw/620,.7,.95),vx=L1-128*u;
-  houses=[{x:vx-41*u,w:34*u,h:15*u,r:12*u,win:[.05]},{x:vx+11*u,w:43*u,h:18*u,r:15*u,win:[-.21,.21],chim:.24},{x:vx+61*u,w:31*u,h:14*u,r:11*u,win:[0]}];
-  trees=[[-83,21],[-70,33],[-15.5,43],[89,41],[104,27],[(L0-vx)/u+66,30],[(L0-vx)/u+81,20]].map(([x,h])=>({x:vx+x*u,h:h*u,w:h*u*.62})).filter(o=>lw>420||o.x>vx-90*u);
+  const u=clamp(lw/620,.7,.95),vx=L1-138*u;
+  houses=[{x:vx-43*u,w:40*u,h:19*u,r:12*u,win:[.2],door:-.18},{x:vx+15*u,w:50*u,h:22*u,r:15*u,win:[-.29,.29],door:0,chim:.24},{x:vx+71*u,w:36*u,h:18*u,r:11*u,win:[-.2],door:.18}];
+  trees=[[-92,24],[-77,36],[-15,46],[101,43],[117,28],[(L0-vx)/u+66,30],[(L0-vx)/u+81,20]].map(([x,h])=>({x:vx+x*u,h:h*u,w:h*u*.62})).filter(o=>lw>420||o.x>vx-100*u);
   for(const o of trees)surface(o.x-o.w*.3,o.x+o.w*.3,x=>LY-o.h+Math.abs(x-o.x)*o.h*.40/(o.w*.3),3.4*u,2.6,3,true);
   for(const o of houses){const e=o.w/2+3.5,f=o.w*.10;surface(o.x-e,o.x+e,x=>LY-o.h-o.r+(o.r+1)*Math.max(0,Math.abs(x-o.x)-f)/(e-f),6.5*u,1.5,3.5,true)}
   surface(L0,L1,()=>LY,DEEP,1.1,13);village();
-  if(old.length)surfs.forEach((s,k)=>{for(let i=0;i<s.n;i++)s.h[i]=old[k].h[i*old[k].n/s.n|0]}); // 창 크기가 바뀌어도 쌓인 눈은 그대로
+  if(old.length)surfs.forEach((s,k)=>{const o=s.roof&&surfs.length!==old.length?null:old[s.roof?k:old.length-1];if(!o)return s.h.fill(3);for(let i=0;i<s.n;i++)s.h[i]=o.h[i*o.n/s.n|0]}); // 창 크기가 바뀌어도 쌓인 눈은 그대로
   else{const k=opt('snow',HEAP);for(const s of surfs){
     if(s.roof){s.h.fill(4*Math.min(1,k/.4));continue}
     {const p=[[.0,.46,1.25],[.56,1,.62]];for(let i=0;i<s.n;i++){const x=i/(s.n-1);let q=.10+.03*Math.sin(x*19);
