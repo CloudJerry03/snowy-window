@@ -145,15 +145,15 @@ function carve(text){
   const at=text.indexOf(':'),gap=snow?F*.265:0,left=m.measureText(text.slice(0,at)).width,dots=m.measureText(':').width*(snow?0:1),wide=m.measureText(text).width+gap*2,cw=Math.ceil((wide+pad*2)*dpr),ch=Math.ceil((F*.72+pad*2)*dpr),c=document.createElement('canvas');c.width=cw;c.height=ch;
   const x=c.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=m.font;x.lineJoin='round';x.lineWidth=F*.012;for(const [q,X] of[[text.slice(0,at),0],[snow?'':':',left+gap],[text.slice(at+1),left+dots+gap*2]]){x.fillText(q,pad+X,pad+F*.72);x.strokeText(q,pad+X,pad+F*.72)}
   let man=null;
-  if(snow){ // 동글동글한 눈뭉치를 이어 붙인 윤곽에, 가장자리에서 알갱이가 조금씩 부스러진다. 가운데 점 두 개 자리에는 눈사람이 선다
-    man={x:pad+left+gap,y:pad+F*.765,F,crumbs:[]};
+  if(snow){ // 동글동글한 눈뭉치를 이어 붙인 윤곽. 가운데 점 두 개 자리에는 눈사람이 선다
+    man={x:pad+left+gap,y:pad+F*.765,F};
     const A=x.getImageData(0,0,cw,ch).data,edge=[],on=(i,j)=>A[(j*cw+i)*4+3]>127,g=Math.max(1,Math.round(dpr));
     for(let j=g;j<ch-g;j+=g)for(let i=g;i<cw-g;i+=g)if(on(i,j)){const nx=on(i-g,j)-on(i+g,j),ny=on(i,j-g)-on(i,j+g);if(nx||ny)edge.push([i/dpr,j/dpr,nx,ny])}
     let seed=11;for(const q of text)seed=seed*31+q.charCodeAt(0)|0;const rand=()=>{seed=Math.imul(seed^seed>>>15,0x2c1b3c6d)+0x6d2b79f5|0;return((seed^seed>>>13)>>>0)/4294967296};
     const dot=(X,Y,q)=>{x.beginPath();x.arc(X,Y,q,0,7);x.fill()};
-    for(const [X,Y,nx,ny] of edge){const e=Math.hypot(nx,ny),L=LUMP[(Y*2.2&511)*512+(X*2.2&511)];
-      if(rand()<.11){const q=F*rnd2(rand,.028,.056);dot(X-nx/e*q*.62,Y-ny/e*q*.62,q)}                       // 뭉친 덩어리
-      if(rand()<.05+.32*step(.52,.72,L)){const o=F*(.008+.085*rand()**2.2),q=F*rnd2(rand,.004,.0125)*(1-o/F*4);man.crumbs.push([X+nx/e*o+(rand()-.5)*F*.03,Y+ny/e*o+(rand()-.5)*F*.03+o*.3,q])}} // 흩어진 알갱이
+    for(const [X,Y,nx,ny] of edge){const e=Math.hypot(nx,ny);
+      if(rand()<.11){const q=F*rnd2(rand,.028,.056);dot(X-nx/e*q*.62,Y-ny/e*q*.62,q)} // 뭉친 덩어리
+}
   }
   const px=x.getImageData(0,0,cw,ch).data,n=cw*ch,d=new Float32Array(n),R=F*.068*dpr; // 가장자리까지의 거리 → 볼록한 두께
   for(let i=0;i<n;i++)d[i]=px[i*4+3]>127?1e4:0;
@@ -178,8 +178,7 @@ const man=(()=>{
     for(let j=0;j<m;j++)for(let i=0;i<n;i++){const X=(i-n/2)/ps/R,Y=(j-m/2)/ps/R,a=Math.atan2(Y,X),q=Math.hypot(X,Y)/(1+.018*Math.sin(a*3+R)+.014*Math.sin(a*7+1)+.012*Math.sin(a*13+R)),al=clamp((1-q)*R*ps+.5,0,1);if(!al)continue;
       const L=LUMP[(j/ps*4+R*9&511)*512+(i/ps*4&511)]-.5,nx=X*.92+L*.25,ny=Y*.92+L*.3,nz=Math.sqrt(Math.max(.02,1-nx*nx-ny*ny)),l=clamp(-nx*.38-ny*.72+.62*nz,0,1),g=GRAIN[(j*1.5/dpr&255)*256+(i*1.5/dpr&255)];
       const T=clamp((1-step(-.05,.6,l))*.62+step(.3,.8,1-nz)*mix(.34,.08,dark)+.02,0,1)*mix(1.08,.72,step(.38,.66,g)),k=(j*n+i)*4;for(let e=0;e<3;e++)im.data[k+e]=mix(hi[e],lo[e],Math.min(1,T));im.data[k+3]=255*al}
-    x.putImageData(im,0,0);
-    for(let k=0;k<7;k++){const a=k*k*1.7+R,o=R*(1.03+.16*Math.abs(Math.sin(k*5.1)));x.fillStyle=rgb(mix3(hi,lo,.25));x.beginPath();x.arc(Math.cos(a)*o,Math.sin(a)*o,.35+.45*Math.abs(Math.sin(k*3.3)),0,7);x.fill()}});
+    x.putImageData(im,0,0)});
   // 옷도 색연필로: 칠한 다음 아래쪽에 그늘을 주고, 사선으로 문지르고, 종이 결만큼 걷어낸다
   const cloth=(w,h,draw,v=.5)=>part(w,h,x=>{draw(x);x.globalCompositeOperation='source-atop';
     const g=x.createLinearGradient(-w*.2,-h/2,w*.25,h/2);g.addColorStop(0,'rgba(255,255,255,.20)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(90,60,140,.20)');x.fillStyle=g;x.fillRect(-w,-h,w*2,h*2);
@@ -215,6 +214,7 @@ const man=(()=>{
     at(x,y,F){u=F/100*.92;const w=GW*u,h=GH*u,k=`${F}|${dpr}|${wear}|${dark.toFixed(1)}`;el.style.width=w+'px';el.style.height=h+'px';el.style.left=x-OX*u+'px';el.style.top=y-OY*u+'px';this.x=x;this.y=y;
       if(k!==key){key=k;ps=u*dpr;el.width=Math.ceil(w*dpr);el.height=Math.ceil(h*dpr);make()}},
     hit(x,y){return u&&Math.abs(x-this.x)<24*u&&y<this.y+4*u&&y>this.y-72*u},
+    mask(x){if(u&&block.man)x.drawImage(el,this.x-OX*u,this.y-OY*u,GW*u,GH*u)},
     poke(){if(act?.n!=='hop'&&act?.n!=='wake')go(wear==='sleep'?'wake':'hop',wear==='sleep'?2.4:.75)},
     draw(){if(!u)return;
       const nap=wear==='sleep';
@@ -258,7 +258,7 @@ function glass(text){
     for(let e=0;e<3;e++)o[k*4+e]=mix(mix(back[q+e],deep[e],T),lit[e],w);
     o[k*4+3]=al;
   }
-  tmp.getContext('2d').putImageData(out,0,0);if(block.man){const t=tmp.getContext('2d');t.save();t.scale(dpr,dpr);for(const [X,Y,q] of block.man.crumbs){t.fillStyle=rgb(mix3(hi,lo,mix(.62,.12,dark)));t.beginPath();t.arc(X,Y,q,0,7);t.fill();t.fillStyle=rgb(hi);t.beginPath();t.arc(X-q*.2,Y-q*.28,q*.62,0,7);t.fill()}t.restore()}
+  tmp.getContext('2d').putImageData(out,0,0);
   if(block.man)man.at(bx/dpr+block.man.x,by/dpr+block.man.y,F);
   gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,gx.canvas.width,gx.canvas.height);
   gx.shadowColor=`rgba(${dark>.5?'8,12,28,.5':snow?'92,128,184,.42':'92,128,184,.30'})`;gx.shadowBlur=F*.07*dpr;gx.shadowOffsetY=F*.035*dpr;gx.drawImage(tmp,bx,by);gx.shadowColor='transparent';
@@ -292,6 +292,7 @@ function render(){
   g.fillStyle=fleck;
   for(const f of flakes){g.globalAlpha=f.l;g.beginPath();g.ellipse(f.x,f.y,f.r,f.r*f.k,f.a,0,6.284);g.fill()}
   g.globalAlpha=1;
+  if(ready&&block){g.globalCompositeOperation='destination-out';g.drawImage(block.tmp,block.x/dpr,block.y/dpr,block.cw/dpr,block.ch/dpr);man.mask(g);g.globalCompositeOperation='source-over'} // 내리는 눈은 숫자와 눈사람 뒤로 지나간다
   tg.setTransform(dpr,0,0,dpr,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,W,H);bg2.clearRect(0,0,W,H);
   bg2.fillStyle=white;
   for(const s of surfs){smooth(s);outline(bg2,s);bg2.fill();
